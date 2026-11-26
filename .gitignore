@@ -1,0 +1,6 @@
+# Les videos envoyees et leurs analyses restent sur le PC
+moteur/travaux/
+__pycache__/
+*.pyc
+.playwright-mcp/
+moteur/reglages-locaux.bat

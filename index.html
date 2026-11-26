@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huit temps</title>
+<meta name="description" content="Dépose une vidéo de West Coast Swing. Huit temps la regarde 8 temps par 8 temps et te rend le retour d'un prof.">
+<meta name="theme-color" content="#15100D">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="app" data-zone="accueil" data-analyse="">
+
+  <header class="tete">
+    <a class="marque" href="./" aria-label="Huit temps, retour à l'accueil">Huit temps</a>
+    <nav class="onglets" aria-label="Sections">
+      <button type="button" class="onglet" data-vers="accueil" aria-current="page">Accueil</button>
+      <button type="button" class="onglet" data-vers="morceaux" disabled>Morceaux</button>
+      <button type="button" class="onglet" data-vers="bilan" disabled>Bilan</button>
+    </nav>
+    <span class="avance" aria-hidden="true"><i></i><span id="avance-pct">0 %</span></span>
+    <span class="moteur" id="moteur" data-etat="cherche">Je cherche le moteur</span>
+  </header>
+
+  <main class="ecrans" id="ecrans">
+
+    <section class="ecran e-accueil ici" data-type="accueil" aria-label="Accueil">
+      <div class="acc-texte">
+        <p class="surtitre">West Coast Swing · le retour d'un prof</p>
+        <h1><span class="nb">Montre-moi</span> <em>ta danse.</em></h1>
+        <p class="chapo">Dépose une vidéo. Je la regarde 8 temps par 8 temps, comme un prof au bord de la piste. Tu lis les premiers retours pendant que j'étudie la suite.</p>
+        <div class="fiche">
+          <div class="fiche-ligne" role="group" aria-label="Ton rôle">
+            <span class="fiche-nom">Tu danses en</span>
+            <button type="button" class="choix" data-role="leader" aria-pressed="true">Leader</button>
+            <button type="button" class="choix" data-role="follower" aria-pressed="false">Follower</button>
+          </div>
+          <div class="fiche-ligne" role="group" aria-label="Ton niveau">
+            <span class="fiche-nom">Ton niveau</span>
+            <button type="button" class="choix" data-niveau="Newcomer" aria-pressed="false">Newcomer</button>
+            <button type="button" class="choix" data-niveau="Novice" aria-pressed="true">Novice</button>
+            <button type="button" class="choix" data-niveau="Intermediate" aria-pressed="false">Intermediate</button>
+            <button type="button" class="choix" data-niveau="Advanced" aria-pressed="false">Advanced</button>
+          </div>
+        </div>
+      </div>
+      <div class="acc-depot">
+        <button type="button" class="depot" id="depot">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 32V10"/><path d="M15 18l9-9 9 9"/><path d="M8 30v8h32v-8"/></svg>
+          <b id="depot-titre">Dépose ta vidéo ici</b>
+          <span id="depot-sous">ou clique pour choisir un fichier</span>
+        </button>
+        <input type="file" id="fichier" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv" hidden>
+        <p class="depot-msg" id="depot-msg" role="alert" hidden></p>
+        <ul class="regles">
+          <li><b>3 minutes</b> au plus</li>
+          <li><b>300 Mo</b> au plus</li>
+          <li><b>Les deux danseurs</b> en entier</li>
+        </ul>
+        <button type="button" class="lien" id="voir-exemple">Voir une danse d'exemple</button>
+        <button type="button" class="lien" id="brancher" hidden>J'ai lancé le moteur sur ce PC</button>
+      </div>
+    </section>
+
+    <section class="ecran e-moi apres" data-type="moi" aria-label="C'est toi ?">
+      <div class="moi-texte">
+        <p class="surtitre">Avant de commencer</p>
+        <h2>C'est <em>toi ?</em></h2>
+        <p class="chapo" id="moi-msg" role="status">Touche-toi sur l'image. Je ne suivrai que toi et ton partenaire.</p>
+        <button type="button" class="bouton" id="lancer" disabled>Lancer l'analyse
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="lien" id="moi-effacer" hidden>Effacer mes choix</button>
+      </div>
+      <div class="scene-boite">
+        <div class="scene" id="moi-scene" tabindex="0" role="application" aria-label="Image du début de ta vidéo. Clique sur toi, puis sur ton partenaire. Au clavier : les flèches déplacent le viseur, Entrée valide.">
+          <img id="moi-image" alt="">
+          <span class="viseur" id="viseur" hidden></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="ecran e-charge apres" data-type="charge" aria-label="Analyse">
+      <div class="ch-jauge">
+        <p class="pct"><b id="pct">0</b><span>%</span></p>
+        <div class="jauge"><i class="jauge-plein"></i></div>
+        <p class="ch-duree" id="ch-duree"></p>
+      </div>
+      <div class="ch-texte">
+        <p class="surtitre" id="ch-sur">Analyse en cours</p>
+        <h2 id="ch-titre">Je regarde <em>ta danse.</em></h2>
+        <ol class="etapes" id="etapes"></ol>
+        <p class="ch-erreur" id="ch-erreur" role="alert" hidden></p>
+        <button type="button" class="bouton" id="voir-debut" hidden>Voir le début
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="ecran e-bilan apres" data-type="bilan" aria-label="Bilan">
+      <div class="bi-note">
+        <p class="surtitre" id="bi-sur">Bilan</p>
+        <p class="globale"><b id="bi-globale">0</b><span>/ 10</span></p>
+        <p class="chapo" id="bi-resume"></p>
+      </div>
+      <ul class="notes" id="bi-notes"></ul>
+      <ol class="priorites" id="bi-priorites"></ol>
+      <p class="bareme">Ces notes et leurs poids sont construits par Huit temps. Aucun règlement ne donne de barème chiffré. « Peu sûr » veut dire que les images ne suffisent pas pour juger.</p>
+    </section>
+
+  </main>
+
+  <button type="button" class="fleche prec" id="prec" aria-label="Écran précédent" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button type="button" class="fleche suiv" id="suiv" aria-label="Écran suivant" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <p class="annonce" id="annonce" role="status"></p>
+
+  <footer class="pied">
+    <ol class="frise" id="frise" aria-label="Les morceaux de la danse"></ol>
+    <span class="clavier">← → au clavier</span>
+  </footer>
+</div>
+
+<!-- Un morceau de 8 temps. L'appli en fabrique un par morceau trouvé dans la musique. -->
+<template id="tpl-morceau">
+  <section class="ecran e-seg apres" data-type="morceau">
+    <header class="seg-tete">
+      <p class="surtitre"><span class="seg-no"></span> <span class="seg-quand"></span></p>
+      <h2 class="seg-titre">Je regarde ce passage</h2>
+    </header>
+    <div class="scene-boite">
+      <div class="scene">
+        <video muted loop playsinline preload="none"></video>
+        <img class="arret" alt="" hidden>
+        <svg class="squelette" hidden role="img" aria-label="Squelette des deux danseurs"></svg>
+        <span class="pose-par" hidden>Squelette placé par Claude</span>
+        <p class="scene-msg" hidden role="status"></p>
+        <div class="scene-bas">
+          <button type="button" class="pp">Pause</button>
+          <button type="button" class="son" hidden aria-pressed="false">Son</button>
+          <button type="button" class="reprendre" hidden>Reprendre la lecture</button>
+          <span class="legende"><span><i class="lg-a"></i>toi</span><span><i class="lg-p"></i>ton partenaire</span></span>
+        </div>
+      </div>
+    </div>
+    <ol class="compte" aria-label="Les temps de ce morceau"></ol>
+    <div class="seg-notes">
+      <div class="releves"></div>
+      <div class="seg-bas">
+        <p class="aide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          <span>Le squelette se trompe ? Arrête l'image sur une remarque, puis déplace un point.</span>
+        </p>
+        <dl class="mesures" hidden aria-label="Mesures prises sur le squelette"></dl>
+      </div>
+    </div>
+  </section>
+</template>
+
+<noscript><p style="padding:2rem;color:#F5EADA;background:#15100D">Huit temps a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
