@@ -2,6 +2,11 @@
  "id": "demo", "phase": "fini", "erreur": null, "progres": 1, "estimation": 22,
  "video": {"duree": 117.4, "ips": 26.12, "largeur": 848, "hauteur": 478, "bpm": 108, "musique": true},
  "premiere_image": "moi.jpg",
+ "coach": [
+  {"q": "Par quoi commencer ?", "r": "Par tes pas. Sur les morceaux 1 et 2, tes pieds se posent loin de ton bassin. Pose ton pied sous toi. L’exercice : la marche tracée, 2 à 3 minutes.", "morceaux": [1, 2]},
+  {"q": "Quel est mon meilleur moment ?", "r": "Le morceau 2, à 0:17,3. Ton buste est droit, tu souris et tu regardes ton partenaire. Garde ça tel quel.", "morceaux": [2]},
+  {"q": "Que regarde un juge à mon niveau ?", "r": "En Novice, un juge regarde d’abord les 3 T : Timing, Technique, Teamwork. Il te regarde 4 à 12 secondes, sans prévenir. Il note ta régularité, pas ton meilleur moment.", "morceaux": []}
+ ],
  "fiche": {"role": "leader", "niveau": "Novice"},
  "etapes": [
   {"cle": "musique", "texte": "J’écoute la musique", "detail": "108 battements par minute", "etat": "fait"},

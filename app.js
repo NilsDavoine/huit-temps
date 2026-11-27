@@ -47,6 +47,7 @@
       lancer: (choix) => appel(`/api/travaux/${id}/lancer`, json(choix)),
       etat: () => appel(`/api/travaux/${id}`),
       corriger: (morceau, releve, squelette) => appel(`/api/travaux/${id}/corrections`, json({ morceau, releve, squelette })),
+      demander: (question, historique, morceau) => appel(`/api/travaux/${id}/questions`, json({ question, historique, morceau })),
       // On recommence : le moteur arrête l'ancienne analyse et efface sa vidéo.
       oublier() { if (id) fetch(`${base}/api/travaux/${id}`, { method: 'DELETE', keepalive: true }).catch(() => {}); id = null; },
     };
@@ -87,6 +88,13 @@
       async etat() { return vue((performance.now() - t0) / 1000); },
       async corriger() { return { ok: true }; },
       oublier() {},
+      // La danse d'exemple n'a pas de moteur : le coach y rejoue trois réponses écrites à l'avance.
+      async demander(question) {
+        await new Promise((ok) => setTimeout(ok, 900));
+        const prevue = (fin.coach || []).find((c) => c.q === question);
+        if (prevue) return { reponse: prevue.r, morceaux: prevue.morceaux };
+        return { reponse: 'Sur cette danse d’exemple, je réponds seulement aux trois questions proposées. Avec le moteur branché, je réponds à tout ce qui concerne ta danse.', morceaux: [] };
+      },
     };
   }
 
@@ -102,6 +110,7 @@
     choix: { toi: null, partenaire: null },
     gele: null,             // { sec, m, r, idx, sq } quand l'image est arrêtée sur une remarque
     sonde: 0, pannes: 0, occupe: false,
+    coach: [], coachOccupe: false,   // la discussion avec le coach
     tour: 0,                // change à chaque nouvelle analyse : une réponse d'un ancien tour est jetée
     dit: { premier: false, bilan: false },
     etapesVues: '',
@@ -239,6 +248,10 @@
     frise.replaceChildren();
     $$('.repere').forEach((r) => r.remove());
     Object.assign(S, { e: null, i: 0, t0: 0, p: 0, pannes: 0, occupe: false, etapesVues: '', choix: { toi: null, partenaire: null }, dit: { premier: false, bilan: false } });
+    fermerCoach();
+    S.coach = [];
+    $('#coach-fil').replaceChildren();
+    $('#coach-bouton').hidden = true;
     app.dataset.analyse = '';
     app.style.setProperty('--p', 0);
     $('#pct').textContent = '0';
@@ -395,6 +408,7 @@
     if (premierMorceau() >= 0 && !S.dit.premier) {
       S.dit.premier = true;
       $('#voir-debut').hidden = false;
+      $('#coach-bouton').hidden = false;
       if (S.liste[S.i].dataset.type !== 'charge') dire('Le premier morceau est prêt');
     }
     // 3. le bilan
@@ -525,18 +539,20 @@
     $('.pp', sec).textContent = 'Lecture';
     $('.aide', sec).hidden = true;
     svg.replaceChildren();
+    svg.dataset.etat = r.etat;
+    const forts = new Set();
+    (r.fort || []).forEach((f) => { forts.add(f[0]); forts.add(f[1]); });
+    const annot = svgEl('g', { class: 'annot' });
     let n = 0;
     [['partenaire', 'sq-p'], ['toi', 'sq-a']].forEach(([qui, classe]) => {
       const pts = sq[qui];
       if (!pts) return;
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', classe);
+      const g = svgEl('g', { class: classe });
       svg.append(g);
+      // Des traits fins en pointillé entre les points ; le membre dont parle la remarque est en trait plein.
       const lignes = OS.map((o) => {
-        const l = document.createElementNS(NS, 'line');
         const fort = qui === 'toi' && (r.fort || []).some((f) => f[0] === o[0] && f[1] === o[1]);
-        l.setAttribute('pathLength', '1');
-        l.setAttribute('class', 'os' + (fort ? ' fort' : ''));
+        const l = svgEl('line', { class: 'os' + (fort ? ' fort' : '') });
         l.style.setProperty('--n', n++);
         g.append(l);
         return l;
@@ -546,18 +562,27 @@
         l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
       });
       tracer();
+      // Chaque point : un halo doux, puis un point net qu'on peut attraper.
+      const halos = pts.map((p, k) => {
+        const fort = qui === 'toi' && forts.has(k);
+        const h = svgEl('circle', { class: 'halo' + (fort ? ' fort' : ''), r: fort ? 13 : 9, cx: p[0], cy: p[1] });
+        h.style.setProperty('--n', k);
+        g.append(h);
+        return h;
+      });
       const noms = qui === 'toi' ? 'toi' : 'ton partenaire';
       pts.forEach((p, k) => {
-        const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('class', 'pt'); c.setAttribute('r', 7); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]);
-        c.setAttribute('tabindex', '0'); c.setAttribute('role', 'button');
+        const fort = qui === 'toi' && forts.has(k);
+        const c = svgEl('circle', { class: 'pt' + (fort ? ' fort' : ''), r: fort ? 5 : 4, cx: p[0], cy: p[1], tabindex: '0', role: 'button' });
         c.setAttribute('aria-label', `${POINTS[k]}, ${noms}. Flèches pour déplacer ce point.`);
         c.style.setProperty('--n', k);
         const poser = (x, y) => {
           p[0] = Math.round(Math.max(0, Math.min(S.e.video.largeur, x)) * 10) / 10;
           p[1] = Math.round(Math.max(0, Math.min(S.e.video.hauteur, y)) * 10) / 10;
           c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]);
+          halos[k].setAttribute('cx', p[0]); halos[k].setAttribute('cy', p[1]);
           tracer();
+          annoter(annot, sq, r);
           ecrireMesures(sec, sq, r);
         };
         const valider = () => {
@@ -600,8 +625,54 @@
         g.append(c);
       });
     });
+    svg.append(annot);
+    annoter(annot, sq, r);
     ecrireMesures(sec, sq, r);
     battre(sec, r.t);
+  }
+
+  // Des étiquettes posées sur l'image, pour la partie du corps dont parle la remarque : l'angle du coude,
+  // l'écart des pieds, l'inclinaison du buste. Elles suivent les points quand on les déplace.
+  function svgEl(nom, attrs) {
+    const e = document.createElementNS(NS, nom);
+    Object.keys(attrs || {}).forEach((k) => e.setAttribute(k, attrs[k]));
+    return e;
+  }
+  function etiquette(g, x, y, texte) {
+    const L = S.e.video.largeur, H = S.e.video.hauteur, w = 14 + texte.length * 7.4, h = 20;
+    x = Math.max(w / 2 + 4, Math.min(L - w / 2 - 4, x));
+    y = Math.max(h / 2 + 4, Math.min(H - h / 2 - 4, y));
+    const t = svgEl('text', { x, y: y + 4.3, 'text-anchor': 'middle' });
+    t.textContent = texte;
+    g.append(svgEl('rect', { x: x - w / 2, y: y - h / 2, width: w, height: h, rx: 10 }), t);
+  }
+  function annoter(g, sq, r) {
+    g.replaceChildren();
+    const t = sq.toi, vise = (a, b) => (r.fort || []).some((f) => f[0] === a && f[1] === b);
+    const coude = (ep, co, ma) => {
+      const v = angle(t[ep], t[co], t[ma]);
+      if (v == null) return;
+      const c = t[co], rayon = 15;
+      const dir = (p) => { const d = dist(p, c) || 1; return [(p[0] - c[0]) / d, (p[1] - c[1]) / d]; };
+      const u = dir(t[ep]), w = dir(t[ma]), sens = u[0] * w[1] - u[1] * w[0] > 0 ? 1 : 0;
+      g.append(svgEl('path', { d: `M${(c[0] + rayon * u[0]).toFixed(1)} ${(c[1] + rayon * u[1]).toFixed(1)} A${rayon} ${rayon} 0 0 ${sens} ${(c[0] + rayon * w[0]).toFixed(1)} ${(c[1] + rayon * w[1]).toFixed(1)}` }));
+      const cote = c[1] > 70 ? -1 : 1;   // l'étiquette passe sous le coude si le haut de l'image manque de place
+      g.append(svgEl('line', { x1: c[0], y1: c[1] + cote * (rayon + 3), x2: c[0], y2: c[1] + cote * 30 }));
+      etiquette(g, c[0], c[1] + cote * 41, Math.round(v) + '°');
+    };
+    if (vise(1, 3)) coude(1, 3, 5);
+    if (vise(2, 4)) coude(2, 4, 6);
+    const epaules = milieu(t[1], t[2]), bassin = milieu(t[7], t[8]), buste = dist(epaules, bassin);
+    if (buste && (vise(7, 9) || vise(8, 10))) {
+      g.append(svgEl('line', { class: 'cote', x1: t[11][0], y1: t[11][1] + 9, x2: t[12][0], y2: t[12][1] + 9 }));
+      const m = milieu(t[11], t[12]);
+      etiquette(g, m[0], m[1] + 27, fr(dist(t[11], t[12]) / buste) + ' buste');
+    }
+    if (buste && (vise(1, 7) || vise(2, 8))) {
+      g.append(svgEl('line', { class: 'cote', x1: bassin[0], y1: bassin[1], x2: bassin[0], y2: epaules[1] }));
+      const penche = Math.abs(Math.atan2(epaules[0] - bassin[0], bassin[1] - epaules[1]) * 180 / Math.PI);
+      etiquette(g, epaules[0], Math.min(t[0][1], epaules[1]) - 30, 'buste ' + Math.round(penche) + '°');
+    }
   }
 
   // Des mesures simples, tirées du squelette. Ce sont des chiffres, pas des jugements : aucun seuil n'est appliqué.
@@ -667,6 +738,69 @@
       return li;
     }));
   }
+
+  /* ------------------------------------------------------------------ le coach : une question sur sa danse */
+  const coach = $('#coach'), coachFil = $('#coach-fil'), coachChamp = $('#coach-champ'), coachBouton = $('#coach-bouton');
+  function ouvrirCoach() {
+    coach.hidden = false;
+    requestAnimationFrame(() => coach.classList.add('ouvert'));
+    coachBouton.setAttribute('aria-expanded', 'true');
+    coachChamp.focus({ preventScroll: true });
+  }
+  function fermerCoach() {
+    coach.classList.remove('ouvert');
+    coach.hidden = true;
+    coachBouton.setAttribute('aria-expanded', 'false');
+  }
+  function bulle(classe, texte) {
+    const b = el('div', 'bulle ' + classe);
+    b.append(el('p', null, texte));
+    coachFil.append(b);
+    coachFil.scrollTop = coachFil.scrollHeight;
+    return b;
+  }
+  async function demanderAuCoach(question) {
+    question = question.trim();
+    if (!question || S.coachOccupe || !S.moteur) return;
+    S.coachOccupe = true;
+    const tour = S.tour, historique = S.coach.slice(-6);
+    const sec = S.liste[S.i], morceau = sec && sec.dataset.type === 'morceau' ? +sec.dataset.n : null;
+    bulle('moi', question);
+    const attente = bulle('attente', 'Je relis ton rapport');
+    coachChamp.value = '';
+    $('#coach-envoyer').disabled = true;
+    try {
+      const rep = await S.moteur.demander(question, historique, morceau);
+      if (tour !== S.tour) return;
+      attente.remove();
+      const b = bulle('reponse', rep.reponse);
+      const liens = (rep.morceaux || []).map((no) => $(`.e-seg[data-n="${no}"][data-pret="1"]`, ecrans)).filter(Boolean);
+      if (liens.length) {
+        const ligne = el('div', 'bulle-liens');
+        liens.forEach((cible) => {
+          const bouton = el('button', null, 'Voir le morceau ' + cible.dataset.n);
+          bouton.type = 'button';
+          bouton.addEventListener('click', () => aller(S.liste.indexOf(cible)));
+          ligne.append(bouton);
+        });
+        b.append(ligne);
+      }
+      S.coach.push({ qui: 'toi', texte: question }, { qui: 'coach', texte: rep.reponse });
+      coachFil.scrollTop = coachFil.scrollHeight;
+    } catch (err) {
+      if (tour !== S.tour) return;
+      attente.remove();
+      bulle('erreur', err.message);
+    } finally {
+      S.coachOccupe = false;
+      $('#coach-envoyer').disabled = false;
+    }
+  }
+  coachBouton.addEventListener('click', () => (coach.hidden ? ouvrirCoach() : fermerCoach()));
+  $('#coach-fermer').addEventListener('click', () => { fermerCoach(); coachBouton.focus(); });
+  $('#coach-form').addEventListener('submit', (ev) => { ev.preventDefault(); demanderAuCoach(coachChamp.value); });
+  $$('.coach-pistes button').forEach((b) => b.addEventListener('click', () => demanderAuCoach(b.textContent)));
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !coach.hidden) { fermerCoach(); coachBouton.focus(); } });
 
   /* ------------------------------------------------------------------ navigation */
   prec.addEventListener('click', () => aller(voisin(-1)));

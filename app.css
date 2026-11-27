@@ -53,6 +53,42 @@ img,video{display:block}
 .moteur[data-etat="local"]::before{background:var(--bien);box-shadow:0 0 10px var(--bien)}
 .moteur[data-etat="demo"]::before{background:var(--accent)}
 
+/* ---------- le coach ---------- */
+.coach-bouton{min-height:40px;padding:0 1.1em;border-radius:99px;border:1px solid var(--accent);color:var(--accent);font-weight:600;font-size:.9em;white-space:nowrap;transition:background .25s,color .25s}
+.coach-bouton:hover,.coach-bouton[aria-expanded="true"]{background:var(--accent);color:var(--sur-accent)}
+.coach{position:absolute;z-index:7;top:clamp(58px,9vh,84px);right:max(calc(var(--pad)*.5),10px);bottom:clamp(52px,8vh,76px);width:min(400px,calc(100vw - 20px));
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:.8em;padding:1.1em;border-radius:20px;border:1px solid var(--trait);
+  background:rgba(27,20,16,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 80px -20px rgba(0,0,0,.85);
+  transform:translateX(24px);opacity:0;transition:transform .35s var(--glisse),opacity .3s}
+.coach.ouvert{transform:none;opacity:1}
+.coach-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
+.coach-titre{font-family:var(--titre);font-size:1.5em;line-height:1.05;font-weight:340;font-variation-settings:"opsz" 144}
+.coach-fermer{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--trait);flex:none}
+.coach-fermer:hover{border-color:var(--doux)}
+.coach-fermer svg{width:42%;height:42%}
+.coach-fil{overflow-y:auto;display:grid;gap:.6em;align-content:start;scrollbar-width:thin;scrollbar-color:var(--trait) transparent;padding-right:.2em}
+.bulle{max-width:88%;padding:.65em .85em;border-radius:16px;border:1px solid var(--trait);background:var(--voile);justify-self:start;font-size:.95em;overflow-wrap:anywhere}
+.bulle.moi{justify-self:end;background:rgba(242,178,74,.14);border-color:rgba(242,178,74,.5)}
+.bulle.attente{color:var(--doux)}
+.bulle.attente p::after{content:" …";animation:clignote 1.1s infinite}
+@keyframes clignote{50%{opacity:.2}}
+.bulle.erreur{border-color:rgba(255,144,118,.5);background:rgba(255,144,118,.1)}
+.bulle-liens{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.55em}
+.bulle-liens button{min-height:30px;padding:0 .75em;border-radius:99px;border:1px solid var(--trait);color:var(--accent);font:500 .8em var(--mono);transition:background .2s,color .2s,border-color .2s}
+.bulle-liens button:hover{background:var(--accent);color:var(--sur-accent);border-color:var(--accent)}
+.coach-pistes{display:flex;flex-wrap:wrap;gap:.4em}
+.coach-pistes button{min-height:34px;padding:0 .8em;border-radius:99px;border:1px solid var(--trait);color:var(--doux);font-size:.85em;transition:color .2s,border-color .2s}
+.coach-pistes button:hover{color:var(--encre);border-color:var(--doux)}
+.coach-form{display:flex;gap:.5em;align-items:center;border:1px solid var(--trait);border-radius:99px;padding:.3em .3em .3em 1em}
+.coach-form:focus-within{border-color:var(--accent)}
+.coach-form input{flex:1;min-width:0;background:none;border:0;color:var(--encre);font:inherit;min-height:40px;outline:none}
+.coach-form input::placeholder{color:var(--doux)}
+.coach-form button{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--sur-accent);display:grid;place-items:center;flex:none}
+.coach-form button svg{width:46%;height:46%}
+.coach-form button[disabled]{opacity:.4;cursor:not-allowed}
+.coach-note{font-size:.76em;color:var(--doux)}
+.invisible{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* ---------- pied : la frise de la danse ---------- */
 .pied{display:flex;align-items:center;justify-content:center;gap:1.4em;padding-block:clamp(8px,1.7vh,18px);position:relative;z-index:3;min-height:44px}
 .frise{display:flex;gap:clamp(2px,.32vw,5px);align-items:center}
@@ -150,7 +186,7 @@ h2{font-size:clamp(24px,1.7vw + 2.2vh,56px);line-height:1.02;letter-spacing:-.01
 .viseur::before,.viseur::after{content:"";position:absolute;left:50%;top:50%;background:#fff;translate:-50% -50%}
 .viseur::before{width:2px;height:40%}.viseur::after{width:40%;height:2px}
 h1:focus,h2:focus{outline:none}
-.pt:focus-visible{outline:none;r:11;stroke-width:5}
+.pt:focus-visible{outline:none;r:7;stroke:rgba(255,255,255,.55);stroke-width:4}
 .lien[disabled]{opacity:.4;cursor:not-allowed}
 .repere{position:absolute;width:7%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px solid var(--sq-a);background:color-mix(in srgb,var(--sq-a) 22%,transparent);
   box-shadow:0 0 0 1.5px rgba(0,0,0,.5);animation:pose .35s var(--glisse);pointer-events:none}
@@ -230,13 +266,30 @@ h1:focus,h2:focus{outline:none}
 .scene-msg{position:absolute;z-index:4;top:.8em;right:.8em;font-weight:600;font-size:.84em;padding:.5em .9em;border-radius:99px;background:#fff;color:#111}
 .squelette{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:none;overflow:visible}
 .sq-a{--c:var(--sq-a)}.sq-p{--c:var(--sq-p)}
-.os{stroke:var(--c);stroke-width:4;stroke-linecap:round;opacity:.6;stroke-dasharray:1;stroke-dashoffset:1;animation:trace .45s var(--glisse) forwards;animation-delay:calc(var(--n)*28ms)}
-.os.fort{opacity:1;stroke-width:7}
-.pt{fill:#fff;stroke:var(--c);stroke-width:3;cursor:grab;opacity:0;animation:pop .3s forwards;animation-delay:calc(.25s + var(--n)*20ms);transition:r .15s}
-.pt:hover,.pt.pris{r:10}
+/* Le squelette « Constellation » : des points lumineux reliés par un pointillé fin.
+   Le membre dont parle la remarque passe en trait plein, dans la couleur de la remarque. */
+.scene>.arret{filter:brightness(.7) saturate(.9)}
+.squelette{--cf:var(--accent)}
+.squelette[data-etat="revoir"]{--cf:var(--revoir)}
+.squelette[data-etat="bien"]{--cf:var(--bien)}
+.squelette[data-etat="cache"]{--cf:var(--cache)}
+.os{stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1 6;opacity:0;animation:os-in .4s forwards;animation-delay:calc(var(--n)*20ms)}
+.os.fort{stroke:var(--cf);stroke-width:2.8;stroke-dasharray:none;animation-name:pop}
+.halo{fill:var(--c);opacity:0;pointer-events:none;animation:halo-in .5s forwards;animation-delay:calc(.15s + var(--n)*18ms)}
+.halo.fort{fill:var(--cf);animation-name:halo-fort}
+.pt{fill:#fff;stroke:transparent;stroke-width:16;cursor:grab;opacity:0;animation:pop .3s forwards;animation-delay:calc(.2s + var(--n)*18ms);transition:r .15s}
+.pt.fort{fill:var(--cf)}
+.pt:hover,.pt.pris{r:6.5}
 .pt.pris{cursor:grabbing}
-.fige .os{animation:none;stroke-dashoffset:0}.fige .pt{animation:none;opacity:1}
-@keyframes trace{to{stroke-dashoffset:0}}
+.annot{pointer-events:none}
+.annot path,.annot line{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round}
+.annot line.cote{stroke-dasharray:3 4;opacity:.85}
+.annot rect{fill:#fff}
+.annot text{font:500 12px var(--mono);fill:#15100D;font-variant-numeric:tabular-nums}
+.fige .os{animation:none;opacity:.85}.fige .os.fort{opacity:1}.fige .halo{animation:none;opacity:.22}.fige .halo.fort{opacity:.32}.fige .pt{animation:none;opacity:1}
+@keyframes os-in{to{opacity:.85}}
+@keyframes halo-in{to{opacity:.22}}
+@keyframes halo-fort{to{opacity:.32}}
 @keyframes pop{to{opacity:1}}
 
 /* ---------- 4. bilan ---------- */
@@ -279,7 +332,9 @@ h1:focus,h2:focus{outline:none}
   .notes small{display:none}
   .onglets{margin-inline:0;gap:0}
   .avance,.clavier,.marque{display:none}
-  .moteur{margin-left:auto}
+  .moteur{display:none}
+  .coach-bouton{margin-left:auto}
+  .coach{left:10px;right:10px;width:auto}
   .fleche{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);translate:none;width:44px;height:44px}
   .fleche.prec{left:12px}.fleche.suiv{right:12px}
   .pied{padding-inline:60px}

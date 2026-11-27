@@ -24,6 +24,7 @@
       <button type="button" class="onglet" data-vers="bilan" disabled>Bilan</button>
     </nav>
     <span class="avance" aria-hidden="true"><i></i><span id="avance-pct">0 %</span></span>
+    <button type="button" class="coach-bouton" id="coach-bouton" aria-expanded="false" aria-controls="coach" hidden>Demander au coach</button>
     <span class="moteur" id="moteur" data-etat="cherche">Je cherche le moteur</span>
   </header>
 
@@ -121,6 +122,32 @@
   <button type="button" class="fleche suiv" id="suiv" aria-label="Écran suivant" disabled>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
   </button>
+
+  <aside class="coach" id="coach" hidden role="dialog" aria-label="Le coach">
+    <header class="coach-tete">
+      <div>
+        <p class="surtitre">Le coach</p>
+        <p class="coach-titre">Une question sur <em>ta danse ?</em></p>
+      </div>
+      <button type="button" class="coach-fermer" id="coach-fermer" aria-label="Fermer le coach">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="coach-fil" id="coach-fil" aria-live="polite"></div>
+    <div class="coach-pistes">
+      <button type="button">Par quoi commencer ?</button>
+      <button type="button">Quel est mon meilleur moment ?</button>
+      <button type="button">Que regarde un juge à mon niveau ?</button>
+    </div>
+    <form class="coach-form" id="coach-form" autocomplete="off">
+      <label class="invisible" for="coach-champ">Ta question</label>
+      <input type="text" id="coach-champ" maxlength="500" placeholder="Pose ta question">
+      <button type="submit" id="coach-envoyer" aria-label="Envoyer la question">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="coach-note">Je réponds à partir de ton rapport et de ce que sait un prof. Je ne revois pas la vidéo.</p>
+  </aside>
 
   <p class="annonce" id="annonce" role="status"></p>
 

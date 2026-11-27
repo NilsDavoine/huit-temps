@@ -23,7 +23,7 @@ import analyse  # noqa: E402
 
 APPLI = Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get("HUIT_TEMPS_PORT", "8787"))
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # Les pages qui ont le droit de parler au moteur : l'appli servie d'ici, et l'appli publiée.
 ORIGINES = {f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}", "https://nilsdavoine.github.io"}
@@ -185,7 +185,7 @@ class Requete(BaseHTTPRequestHandler):
         chemin = unquote(urlparse(self.path).path)
         if chemin == "/api/travaux":
             return self._recevoir_video()
-        m = re.match(r"^/api/travaux/([0-9a-f]{12})/(lancer|corrections)$", chemin)
+        m = re.match(r"^/api/travaux/([0-9a-f]{12})/(lancer|corrections|questions)$", chemin)
         t = analyse.travail(m.group(1)) if m else None
         if not t:
             return self._refus(404, "Je ne retrouve pas cette analyse.")
@@ -202,6 +202,16 @@ class Requete(BaseHTTPRequestHandler):
             }
             t.lancer(toi, partenaire, fiche)
             return self._json(202, t.lire())
+        if m.group(2) == "questions":
+            question = donnees.get("question")
+            if not isinstance(question, str) or not question.strip() or len(question) > 500:
+                return self._refus(400, "Ta question est vide ou trop longue. 500 caractères au plus.")
+            try:
+                return self._json(200, t.repondre(question.strip(), donnees.get("historique"), donnees.get("morceau")))
+            except analyse.Refus as e:
+                return self._refus(429, str(e))
+            except Exception:
+                return self._refus(502, "Je n'ai pas réussi à répondre. Repose ta question.")
         ok = t.corriger(donnees.get("morceau"), donnees.get("releve"), donnees.get("squelette"))
         return self._json(200, {"ok": True}) if ok else self._refus(400, "Correction illisible.")
 

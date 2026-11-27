@@ -14,6 +14,7 @@ La page en ligne montre une danse d'exemple. Pour analyser ta propre vidéo, il 
 4. **Chaque morceau arrive dès qu'il est prêt** : l'extrait vidéo, deux ou trois remarques, et le squelette posé sur l'image.
 5. **Tu corriges le squelette à la souris** s'il se trompe. Les mesures (coude, écart des pieds, buste) se recalculent tout de suite.
 6. **Le bilan arrive à la fin** : six notes, leur degré de certitude, trois priorités avec un exercice chacune.
+7. **Tu poses tes questions au coach.** Il répond à partir de ton rapport et de ce que sait un prof, et il cite le morceau dont il parle. Il ne revoit pas la vidéo.
 
 Tout tient dans un écran, sans défilement. On avance de gauche à droite, avec les flèches de l'écran ou du clavier.
 
@@ -48,7 +49,17 @@ Tu peux aussi rester sur la page en ligne : clique sur « J'ai lancé le moteur 
 Mesuré le 26.11.2026 sur un PC de bureau modeste, avec une danse de 2 minutes (26 morceaux) :
 
 - le premier morceau arrive après 40 secondes environ ;
-- toute la danse et le bilan prennent environ 8 minutes.
+- toute la danse et le bilan prennent 7 à 8 minutes ;
+- le coach répond en 7 secondes environ.
+
+### Combien ça consomme
+
+Mesuré le 27.11.2026 sur la même danse, avec le modèle `sonnet` :
+
+- 28 questions à Claude pour l'analyse, soit environ 2,56 $ au prix public ;
+- environ 0,07 $ par question au coach.
+
+Le moteur additionne ce chiffre pour chaque analyse et l'écrit dans sa fenêtre à la fin. Avec un abonnement Claude, ces questions sont prises sur ton quota et non facturées à l'unité. Le coach est limité à 30 questions par danse.
 
 ### Ce que le moteur garde
 
@@ -65,6 +76,7 @@ Mesuré le 26.11.2026 sur un PC de bureau modeste, avec une danse de 2 minutes (
 | `HUIT_TEMPS_MODELE` | modèle utilisé | `sonnet` |
 | `HUIT_TEMPS_OUVRIERS` | morceaux analysés en même temps | `2` |
 | `HUIT_TEMPS_MAX_MORCEAUX` | limite le nombre de morceaux, pour un essai | `0` (toute la danse) |
+| `HUIT_TEMPS_QUESTIONS_MAX` | questions au coach par danse | `30` |
 | `HUIT_TEMPS_PORT` | port du serveur | `8787` |
 
 ## Les fichiers

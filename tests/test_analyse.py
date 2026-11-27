@@ -117,6 +117,37 @@ class Fichiers(unittest.TestCase):
             analyse.nouveau_travail(".exe")
 
 
+class Coach(unittest.TestCase):
+    SQ = {"toi": [[495, 103], [452, 168], [550, 165], [420, 172], [565, 198], [395, 172], [580, 225], [475, 240], [535, 240],
+                  [488, 300], [530, 300], [488, 364], [540, 355]], "partenaire": None}
+
+    def test_mesures_d_un_bras_tendu(self):
+        m = analyse.mesures(self.SQ)
+        self.assertEqual(m["coude gauche"], "173°")
+        self.assertIn("buste", m["écart des pieds"])
+        self.assertNotIn("écart du couple", m)
+
+    def test_mesures_sans_squelette(self):
+        self.assertEqual(analyse.mesures(None), {})
+        self.assertEqual(analyse.mesures({"toi": [[1, 2]]}), {})
+
+    def test_la_consigne_contient_le_rapport_et_la_question(self):
+        etat = {"fiche": {"role": "leader", "niveau": "Novice"}, "bilan": None, "video": {},
+                "morceaux": [{"n": 1, "debut": 9.8, "releves": [{"t": 2.8, "etat": "revoir", "critere": "Technique",
+                              "titre": "Bras tendu à fond", "texte": "Garde un pli au coude.", "squelette": self.SQ}]}]}
+        c = analyse.consigne_coach(etat, "Pourquoi mon bras ?", [{"qui": "toi", "texte": "Bonjour"}], 1)
+        self.assertIn("Bras tendu à fond", c)
+        self.assertIn("coude gauche 173°", c)
+        self.assertIn("Pourquoi mon bras ?", c)
+        self.assertIn("morceau 1", c)
+        self.assertIn("Le bilan n'est pas encore écrit", c)
+
+    def test_une_question_trop_longue_est_coupee(self):
+        etat = {"fiche": {}, "bilan": None, "video": {}, "morceaux": []}
+        c = analyse.consigne_coach(etat, "x" * 2000, None, None)
+        self.assertNotIn("x" * 501, c)
+
+
 class DanseDExemple(unittest.TestCase):
     """La danse d'exemple doit avoir la même forme que l'état rendu par le moteur."""
 
@@ -151,6 +182,13 @@ class DanseDExemple(unittest.TestCase):
         nb = len(self.demo["morceaux"])
         for p in b["priorites"]:
             self.assertTrue(all(1 <= n <= nb for n in p["morceaux"]))
+
+    def test_reponses_du_coach_d_exemple(self):
+        nb = len(self.demo["morceaux"])
+        self.assertEqual(len(self.demo["coach"]), 3)
+        for c in self.demo["coach"]:
+            self.assertTrue(c["q"] and c["r"])
+            self.assertTrue(all(1 <= n <= nb for n in c["morceaux"]))
 
 
 if __name__ == "__main__":
