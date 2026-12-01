@@ -199,11 +199,13 @@ def demander(consigne: str, schema: dict, dossier: Path, lire_images: bool = Tru
              stop: threading.Event | None = None, note=None) -> dict:
     """Pose une question à Claude et rend sa réponse en données, conforme au schéma."""
     outils = "Read" if lire_images else ""
-    commande = [CLAUDE, "-p", "--safe-mode", "--strict-mcp-config", "--tools", outils,
+    # --restricted : Claude ne peut lire que le dossier de la danse. Sans lui, un texte caché dans une vidéo
+    # pourrait lui faire ouvrir d'autres fichiers du PC (essayé le 2026-12-01 : il le faisait).
+    commande = [CLAUDE, "-p", "--safe-mode", "--restricted", "--permission-mode", "dontAsk", "--strict-mcp-config", "--tools", outils,
                 "--no-session-persistence", "--output-format", "json",
                 "--json-schema", json.dumps(schema), "--model", MODELE]
     if lire_images:
-        commande += ["--allowedTools", "Read"]
+        commande += ["--allowedTools", "Read(./**)"]
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
     for cle in ("CLAUDE_CODE_GIT_BASH_PATH", "CLAUDE_CONFIG_DIR"):
         if os.environ.get(cle):
