@@ -1,16 +1,11 @@
-/* Huit temps : la page de connexion (2026-12-02), comme sur les sites connus.
+/* Huit temps : la page de connexion (2026-12-02), comme sur les sites connus. Harmonisée avec le reste du site le 2026-12-02.
    Le formulaire seul, au centre (pas d'animation sur cette page, choix de Nils du 2026-12-02). Les couleurs et la police viennent d'accueil.css. */
-.cx{min-height:100svh;display:grid;background:radial-gradient(50% 45% at 50% 0%,rgba(255,206,160,.10),transparent 72%),var(--s-bg)}
-.cx-g{display:flex;flex-direction:column;width:100%;max-width:var(--maxw);margin:0 auto;padding:16px var(--marge) 28px}
-.cx-haut{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.retour{display:inline-flex;align-items:center;gap:8px;font:500 14.5px/1 var(--f-t);color:var(--s-muted);text-decoration:none;min-height:44px}
-.retour:hover{color:var(--s-ink)}
-.retour svg{width:16px;height:16px}
-.cx-f{flex:1;display:grid;align-content:center;justify-items:center;padding-block:40px}
-.boite{width:min(100%,400px);display:grid;gap:22px}
-.tt{display:grid;gap:8px}
-.tt h1{font:650 34px/1.1 var(--f-t);letter-spacing:-.04em}
-.sous{color:var(--s-muted);font-size:15.5px;line-height:1.5}
+/* la page : le même en-tête et le même pied que le reste du site, le formulaire au centre dans une carte */
+.cx-f{display:grid;place-items:center;padding-block:clamp(32px,6vh,72px);min-height:calc(100svh - 190px)}
+.boite{width:min(100%,460px);display:grid;gap:22px;padding:clamp(24px,4vw,40px);border-radius:26px;border:1px solid var(--s-pline);background:linear-gradient(180deg,rgba(255,235,220,.05),rgba(255,235,220,.015));box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+.tt{display:grid;gap:8px;justify-items:center;text-align:center}
+.tt h1{font:650 clamp(28px,3vw,34px)/1.1 var(--f-t);letter-spacing:-.04em}
+.sous{color:var(--s-muted);font-size:15.5px;line-height:1.5;text-wrap:pretty}
 .etape{display:grid;gap:18px}
 .onglets{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:rgba(255,235,220,.05);border:1px solid var(--s-pline)}
 .onglets button{appearance:none;border:0;background:none;min-height:44px;border-radius:9px;font:500 14.5px/1 var(--f-t);color:var(--s-muted);cursor:pointer}
@@ -48,5 +43,7 @@ form{display:grid;gap:14px}
 .liens button{appearance:none;border:0;background:none;padding:0;min-height:44px;font:500 14px/1 var(--f-t);color:var(--s-muted);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .liens button:hover{color:var(--s-ink)}
 .liens button:disabled{text-decoration:none;cursor:default;opacity:.7}
-.bas-f{font-size:12.5px;line-height:1.5;color:var(--s-muted);text-align:center}
+.bas-f{font-size:12.5px;line-height:1.5;color:var(--s-muted);text-align:center;padding-top:6px;border-top:1px solid var(--s-pline)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+.boite .ferme{text-align:center}
+@media (max-width:520px){.boite{padding:22px 18px;border-radius:20px}.cx-f{padding-block:20px 32px;min-height:0}}

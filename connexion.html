@@ -12,14 +12,29 @@
 <link rel="stylesheet" href="connexion.css">
 </head>
 <body>
-<div class="cx">
-  <section class="cx-g">
-    <div class="cx-haut">
-      <a class="marque" href="./">Huit temps</a>
-      <a class="retour" href="./"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Retour à l'accueil</a>
-    </div>
+<div class="site" id="site">
 
-    <main class="cx-f">
+  <!--tete-->
+  <header class="s-tete bande">
+    <a class="marque" href="./">Huit temps</a>
+    <nav class="s-nav" aria-label="Menu">
+      <a class="long" href="comment">Comment ça marche</a>
+      <a class="long" href="prix">Les prix</a>
+      <a class="long" href="questions">Questions</a>
+      <a class="co" href="connexion" aria-current="page">Se connecter</a>
+      <details class="menu">
+        <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
+        <div class="menu-p">
+          <a href="comment">Comment ça marche</a>
+          <a href="prix">Les prix</a>
+          <a href="questions">Questions</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <!--/tete-->
+
+  <main class="cx-f bande">
       <div class="boite">
         <p class="ferme" id="ferme" hidden>Les inscriptions ouvrent bientôt. Cette version du site sert à montrer le design : la connexion n'est pas branchée.</p>
 
@@ -68,11 +83,17 @@
         <p id="message" class="err" role="status" hidden></p>
         <p class="bas-f">Réservé aux personnes de 18 ans et plus. Des cookies servent seulement à te connecter et à te garder connecté 30 jours. Aucun suivi, aucune publicité.</p>
       </div>
-    </main>
-  </section>
+  </main>
 
+  <!--pied-->
+  <footer class="s-pied bande">
+    <span>Huit temps · West Coast Swing · Analyse faite par une IA, pas par un professeur.</span>
+    <nav aria-label="Pied de page"><a href="comment">Comment ça marche</a><a href="prix">Les prix</a><a href="questions">Questions</a><a href="connexion">Se connecter</a></nav>
+  </footer>
+  <!--/pied-->
 </div>
 <noscript><p class="sans-js">La connexion a besoin de JavaScript.</p></noscript>
+<script src="menu.js" defer></script>
 <script src="connexion.js" defer></script>
 </body>
 </html>
