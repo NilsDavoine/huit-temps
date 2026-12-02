@@ -1,0 +1,28 @@
+/* Huit temps : la page de connexion. Les mêmes couleurs et polices que l'appli. */
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/geist.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(polices/geist-mono.woff2) format("woff2")}
+:root{color-scheme:dark;--titre:"Geist",system-ui,sans-serif;--fond:#0E0814;--encre:#F8EEE4;--doux:#AC98A6;--trait:rgba(255,220,200,.24);--accent:#FFD9A8;--sur-accent:#20110A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{display:grid;place-items:center;min-height:100svh;background:radial-gradient(60% 55% at 50% 0%,rgba(255,206,160,.2),transparent 70%),radial-gradient(55% 60% at -4% 100%,rgba(150,70,210,.22),transparent 70%),var(--fond);color:var(--encre);font:400 17px/1.5 "Geist",system-ui,sans-serif;padding:max(24px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+main{width:min(100%,420px);display:grid;gap:20px}
+p,h1{margin:0}
+.marque{font:600 20px/1 var(--titre)}
+h1{font:600 clamp(36px,8vw,50px)/1.03 var(--titre);letter-spacing:-.045em}
+h1 em{font-style:normal;color:var(--doux)}
+form{display:grid;gap:10px}
+label{font-weight:600}
+input{font-family:inherit;font-size:18px;line-height:1.2;color:var(--encre);background:rgba(255,235,220,.06);border:1px solid var(--trait);border-radius:14px;min-height:52px;padding:0 16px;width:100%}
+#code{font-size:26px;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+button,.creux{font-family:inherit;font-size:17px;font-weight:600;line-height:1;min-height:52px;border-radius:11px;border:1px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 20px}
+.coche{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.coche input{width:22px;min-height:22px;accent-color:var(--accent)}
+.plein{background:var(--accent);color:var(--sur-accent)}
+.plein:disabled{opacity:.55;cursor:default}
+.creux{border-color:var(--trait);color:var(--encre)}
+.creux:hover{border-color:var(--accent)}
+.lien{background:none;color:var(--doux);font-weight:500;font-size:15.5px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#message{min-height:1.5em;color:var(--accent)}
+.note{color:var(--doux);font-size:14.5px}

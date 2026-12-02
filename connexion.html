@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="huit-temps-mode" content="vitrine">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huit temps, connexion</title>
+<meta name="theme-color" content="#0E0814">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="connexion.css">
+</head>
+<body>
+<main>
+  <p class="marque">Huit temps</p>
+  <h1>Entre sur <em>la piste.</em></h1>
+
+  <form id="f-invite" novalidate hidden>
+    <p>Nils t'invite à découvrir le premier essai de Huit temps. Ton lien marche une seule fois : ouvre-le sur l'appareil que tu vas utiliser.</p>
+    <label class="coche" for="majeur"><input id="majeur" type="checkbox"> J'ai 18 ans ou plus.</label>
+    <button class="plein" type="submit">Entrer dans l'essai</button>
+  </form>
+
+  <form id="f-mail" novalidate>
+    <label for="mail">Ton mail</label>
+    <input id="mail" type="email" inputmode="email" autocomplete="email" maxlength="200" required autofocus>
+    <button class="plein" type="submit">Recevoir mon code</button>
+  </form>
+
+  <form id="f-code" novalidate hidden>
+    <label for="code">Le code à 8 chiffres</label>
+    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required>
+    <button class="plein" type="submit">Entrer</button>
+    <button class="lien" type="button" id="retour">Changer de mail ou redemander un code</button>
+  </form>
+
+  <a class="creux" id="google" href="/api/compte/google" hidden>Continuer avec Google</a>
+  <p id="message" role="status"></p>
+  <p class="note">Essai privé, sur invitation, pour les personnes de 18 ans et plus. Des cookies seulement pour te connecter et te garder connecté 30 jours. Aucun suivi, aucune publicité.</p>
+</main>
+<noscript><p class="note">La connexion a besoin de JavaScript.</p></noscript>
+<script src="connexion.js" defer></script>
+</body>
+</html>
