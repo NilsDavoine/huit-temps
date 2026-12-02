@@ -32,7 +32,8 @@ button{font:inherit;color:inherit}
 .site::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .site>*{position:relative;z-index:1;width:100%}
 .site>.s-tete{z-index:6}
-.site>main{flex:1}
+/* main et la scène ne forment pas de calque à part : la vidéo se mélange au fond de la page (mode « screen ») */
+.site>main{flex:1;z-index:auto}
 .bande{max-width:var(--maxw);margin-inline:auto;padding-left:max(var(--marge),env(safe-area-inset-left,0px));padding-right:max(var(--marge),env(safe-area-inset-right,0px))}
 
 /* en-tête commun */
@@ -85,18 +86,19 @@ button{font:inherit;color:inherit}
 .etat{display:grid;gap:clamp(18px,3vw,40px);align-items:center}
 .etat.arrive{animation:entre .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes entre{from{opacity:0;transform:translateY(10px)}}
-.etat.accueil{position:relative;grid-template-columns:minmax(0,500px) minmax(0,1fr);grid-template-areas:"titre ." "depot .";row-gap:26px;align-content:center;min-height:clamp(560px,calc(100svh - 200px),860px)}
+.etat.accueil{position:relative;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"titre scene" "depot scene";column-gap:clamp(24px,3vw,56px);row-gap:26px;align-content:center;min-height:clamp(560px,calc(100svh - 200px),860px)}
 .accueil .titre{grid-area:titre;align-self:end;position:relative;z-index:5;display:grid;gap:22px}
 .accueil .depot-zone{grid-area:depot;align-self:start;position:relative;z-index:5;display:grid;gap:12px}
-.accueil h1{font:700 clamp(50px,5.4vw,88px)/.92 var(--f-t);letter-spacing:-.06em;text-wrap:balance}
+.accueil h1{font:700 clamp(42px,4.4vw,72px)/.94 var(--f-t);letter-spacing:-.055em;text-wrap:balance}
 .accueil h1 em{font-style:normal;color:var(--s-accent)}
 .chapo{font-size:20px;line-height:1.45;color:var(--s-ink);opacity:.82;max-width:30ch;text-wrap:pretty}
-.anim{position:absolute;top:-76px;bottom:-24px;right:-5%;width:66%;z-index:1}
+/* la scène a sa propre colonne : le texte ne passe jamais dessus */
+.anim{grid-area:scene;position:relative;align-self:stretch;min-height:clamp(520px,68svh,740px)}
 .anim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:screen;
   -webkit-mask-image:radial-gradient(ellipse 60% 70% at 52% 44%,#000 48%,transparent 100%);mask-image:radial-gradient(ellipse 60% 70% at 52% 44%,#000 48%,transparent 100%)}
 .anim svg.repere{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .7s ease;z-index:2}
 .anim svg.repere.vu{opacity:1}
-.pause{position:absolute;top:96px;right:7%;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid var(--s-pline);background:rgba(23,13,32,.55);display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .15s,border-color .15s}
+.pause{position:absolute;top:8px;right:8px;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid var(--s-pline);background:rgba(23,13,32,.55);display:grid;place-items:center;cursor:pointer;opacity:.7;transition:opacity .15s,border-color .15s}
 .pause:hover{opacity:1;border-color:var(--s-bord)}
 .pause svg{width:14px;height:14px}
 /* la portée : une note par temps, haute quand c'est beau, basse quand c'est à revoir ; un clic ramène l'animation à ce temps */
@@ -115,7 +117,7 @@ button{font:inherit;color:inherit}
 .b:focus-visible{outline-offset:-2px;border-radius:10px}
 @media (max-width:820px){
   .etat.accueil{grid-template-columns:minmax(0,1fr);grid-template-areas:"titre" "scene" "depot";min-height:0;row-gap:12px}
-  .anim{grid-area:scene;position:relative;top:auto;bottom:auto;right:auto;width:auto;height:min(52svh,420px);margin:0 calc(-1 * var(--marge))}
+  .anim{min-height:0;height:min(52svh,420px);margin:0 calc(-1 * var(--marge))}
   .accueil h1{font-size:clamp(40px,11vw,56px)}
   .chapo{font-size:17px}
   .temps{left:4%;right:4%;bottom:0;height:112px}

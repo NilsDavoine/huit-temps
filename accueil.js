@@ -129,7 +129,7 @@
     else if (ligne) {
       var mn = 1e9, mx = -1e9, c0 = centre(cp, ligne);
       for (var i = 0; i < 26; i++) { var px = place(ligne[2 * i], 0).x; if (px < mn) mn = px; if (px > mx) mx = px; }
-      y = Math.max(90, Math.min(AH * .7 - ch, c0.y - ch / 2));
+      y = Math.max(16, Math.min(AH * .7 - ch, c0.y - ch / 2));
       if (cp.qui === 'L') { x = Math.min(AW - cw - 24, mx + 22); ancre = { x: x - 8, y: y + 13 }; }
       else { x = Math.max(14, mn - 22 - cw); ancre = { x: x + cw + 8, y: y + 13 }; }
     } else { x = cp.qui === 'L' ? AW - cw - 24 : 18; y = AH * .2; ancre = null; }

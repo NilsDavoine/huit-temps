@@ -1,7 +1,7 @@
 /* Huit temps : la page de connexion (2026-12-02), comme sur les sites connus.
-   À gauche le formulaire, à droite l'image des danseurs. Sur téléphone : le formulaire seul. Les couleurs et la police viennent d'accueil.css. */
-.cx{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);background:var(--s-bg)}
-.cx-g{display:flex;flex-direction:column;padding:16px var(--marge) 28px}
+   Le formulaire seul, au centre (pas d'animation sur cette page, choix de Nils du 2026-12-02). Les couleurs et la police viennent d'accueil.css. */
+.cx{min-height:100svh;display:grid;background:radial-gradient(50% 45% at 50% 0%,rgba(255,206,160,.10),transparent 72%),var(--s-bg)}
+.cx-g{display:flex;flex-direction:column;width:100%;max-width:var(--maxw);margin:0 auto;padding:16px var(--marge) 28px}
 .cx-haut{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .retour{display:inline-flex;align-items:center;gap:8px;font:500 14.5px/1 var(--f-t);color:var(--s-muted);text-decoration:none;min-height:44px}
 .retour:hover{color:var(--s-ink)}
@@ -49,11 +49,4 @@ form{display:grid;gap:14px}
 .liens button:hover{color:var(--s-ink)}
 .liens button:disabled{text-decoration:none;cursor:default;opacity:.7}
 .bas-f{font-size:12.5px;line-height:1.5;color:var(--s-muted);text-align:center}
-.cx-d{position:relative;overflow:hidden;margin:12px;border-radius:24px;background:#0A0610;display:flex;align-items:flex-end}
-.cx-d video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
-.cx-d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,20,0) 45%,rgba(14,8,20,.92) 100%)}
-.cx-d .cit{position:relative;z-index:1;padding:36px;display:grid;gap:10px;max-width:520px}
-.cx-d .cit b{font:650 26px/1.2 var(--f-t);letter-spacing:-.03em}
-.cx-d .cit span{color:var(--s-muted);font-size:15px}
-@media (max-width:900px){.cx{grid-template-columns:minmax(0,1fr)}.cx-d{display:none}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
