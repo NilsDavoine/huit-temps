@@ -12,15 +12,16 @@
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
-<div class="site">
+<div class="site" id="site">
 
+  <!--tete-->
   <header class="s-tete bande">
     <a class="marque" href="./">Huit temps</a>
     <nav class="s-nav" aria-label="Menu">
-      <a class="s-lien long" href="comment" aria-current="page">Comment ça marche</a>
-      <a class="s-lien long" href="prix">Les prix</a>
-      <a class="s-lien long" href="questions">Questions</a>
-      <a class="s-lien" href="connexion">Se connecter</a>
+      <a class="long" href="comment" aria-current="page">Comment ça marche</a>
+      <a class="long" href="prix">Les prix</a>
+      <a class="long" href="questions">Questions</a>
+      <a class="co" href="connexion">Se connecter</a>
       <details class="menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
         <div class="menu-p">
@@ -31,6 +32,7 @@
       </details>
     </nav>
   </header>
+  <!--/tete-->
 
   <main class="page bande">
     <div class="page-t">
@@ -48,14 +50,14 @@
 
     <section class="bloc" aria-labelledby="crit-t">
       <h2 id="crit-t">Les six critères</h2>
-      <p>Ce sont ceux des juges en compétition de West Coast Swing. Les trois premiers comptent le plus.</p>
+      <p>Ce sont ceux des juges en compétition de West Coast Swing ; leur nom anglais est en petit. Les trois premiers comptent le plus.</p>
       <ul class="crit">
-        <li><b>Timing</b>Tes pas tombent sur les temps de la musique.</li>
-        <li><b>Technique</b>Posture, ancrage, déplacements, connexion par les bras.</li>
-        <li><b>Teamwork</b>Mener ou suivre, s'écouter, rester ensemble.</li>
-        <li><b>Musicality</b>Ce que ta danse fait de la musique : pauses, accents, phrases.</li>
-        <li><b>Variety</b>Des figures différentes, dansées de façons différentes.</li>
-        <li><b>Contrast</b>Des changements d'énergie, de vitesse, de taille de mouvement.</li>
+        <li><small>Timing</small><b>Le rythme</b>Tes pas tombent sur les temps de la musique.</li>
+        <li><small>Technique</small><b>La technique</b>Posture, ancrage, déplacements, connexion par les bras.</li>
+        <li><small>Teamwork</small><b>Le travail à deux</b>Mener ou suivre, s'écouter, rester ensemble.</li>
+        <li><small>Musicality</small><b>La musicalité</b>Ce que ta danse fait de la musique : pauses, accents, phrases.</li>
+        <li><small>Variety</small><b>La variété</b>Des figures différentes, dansées de façons différentes.</li>
+        <li><small>Contrast</small><b>Le contraste</b>Des changements d'énergie, de vitesse, de taille de mouvement.</li>
       </ul>
     </section>
 
@@ -64,10 +66,10 @@
       <p>Chaque remarque de ton rapport porte une mention, de la meilleure à la plus sévère.</p>
       <ul class="mots">
         <li data-v="eclat"><i></i><b>Éclat</b>Un moment rare.</li>
-        <li data-v="flot"><i></i><b>Flottement</b>Une petite imprécision.</li>
         <li data-v="juste"><i></i><b>Très juste</b>Exactement ce qu'il fallait.</li>
-        <li data-v="accroc"><i></i><b>Accroc</b>Une erreur qui se voit.</li>
         <li data-v="bien"><i></i><b>Bien</b>Propre, sans plus.</li>
+        <li data-v="flot"><i></i><b>Flottement</b>Une petite imprécision.</li>
+        <li data-v="accroc"><i></i><b>Accroc</b>Une erreur qui se voit.</li>
         <li data-v="faux"><i></i><b>Faux pas</b>Le moment qui coûte cher.</li>
       </ul>
     </section>
@@ -84,7 +86,13 @@
     <div class="appel"><a class="s-btn" href="./">Analyser ma danse</a><a class="s-lien" href="questions">D'autres questions</a></div>
   </main>
 
-  <footer class="s-pied bande"><span>Huit temps · West Coast Swing</span><span>Analyse faite par une IA, pas par un professeur.</span></footer>
+  <!--pied-->
+  <footer class="s-pied bande">
+    <span>Huit temps · West Coast Swing · Analyse faite par une IA, pas par un professeur.</span>
+    <nav aria-label="Pied de page"><a href="comment">Comment ça marche</a><a href="prix">Les prix</a><a href="questions">Questions</a><a href="connexion">Se connecter</a></nav>
+  </footer>
+  <!--/pied-->
 </div>
+<script src="menu.js" defer></script>
 </body>
 </html>

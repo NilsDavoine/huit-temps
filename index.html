@@ -12,15 +12,16 @@
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
-<div class="site seul" id="site">
+<div class="site" id="site">
 
+  <!--tete-->
   <header class="s-tete bande">
     <a class="marque" href="./">Huit temps</a>
     <nav class="s-nav" aria-label="Menu">
-      <a class="s-lien long" href="comment">Comment ça marche</a>
-      <a class="s-lien long" href="prix">Les prix</a>
-      <a class="s-lien long" href="questions">Questions</a>
-      <a class="s-lien" href="connexion">Se connecter</a>
+      <a class="long" href="comment">Comment ça marche</a>
+      <a class="long" href="prix">Les prix</a>
+      <a class="long" href="questions">Questions</a>
+      <a class="co" href="connexion">Se connecter</a>
       <details class="menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
         <div class="menu-p">
@@ -31,6 +32,7 @@
       </details>
     </nav>
   </header>
+  <!--/tete-->
 
   <main>
     <section class="hero bande" aria-label="Huit temps">
@@ -40,23 +42,24 @@
       </ol>
 
       <div class="etat accueil" data-e="accueil">
-        <div class="titre pile">
+        <div class="titre">
           <p class="s-sur">West Coast Swing · analyse vidéo</p>
-          <h1 class="s-t">Ta danse, jugée <em>temps par temps.</em></h1>
-          <p class="s-p">Dépose une vidéo. Tu vois ce qui est beau et ce qui est à revoir, sur ton corps.</p>
+          <h1>Ta danse, jugée <em>temps&nbsp;par&nbsp;temps.</em></h1>
+          <p class="chapo">Dépose une vidéo. Tu vois ce qui est beau et ce qui est à revoir, sur ton&nbsp;corps.</p>
         </div>
 
-        <div class="anim" id="anim" role="img" aria-label="Deux danseurs faits de points de lumière. Sur certains temps, une mention dit ce qui est beau ou à revoir, et la partie du corps concernée change de couleur.">
-          <video id="film" src="accueil/nuage-1280.mp4" poster="accueil/affiche.jpg" muted loop playsinline autoplay preload="auto"></video>
+        <div class="anim" id="anim">
+          <video id="film" src="accueil/nuage-1280.mp4" poster="accueil/affiche.jpg" muted loop playsinline autoplay preload="auto" aria-label="Deux danseurs faits de points de lumière. Sur certains temps, une mention dit ce qui est beau ou à revoir, et la partie du corps concernée change de couleur."></video>
           <svg class="repere" id="repere" aria-hidden="true"><circle id="r-c" r="13" fill="none" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 5.6"/><line id="r-l" stroke-width="2" stroke-linecap="round" stroke-dasharray=".1 6.5"/></svg>
           <div class="mention" id="mention" aria-hidden="true"></div>
-          <div class="part" id="part" aria-hidden="true"><svg id="p-svg"></svg><i class="p-tete" id="p-tete"></i><ol id="p-ol"></ol></div>
+          <button type="button" class="pause" id="pause" aria-label="Mettre l'animation en pause"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg></button>
+          <div class="temps" id="temps" role="group" aria-label="Les 8 temps. Clique sur un temps pour le revoir."></div>
         </div>
 
-        <div class="depot-zone pile">
+        <div class="depot-zone">
           <button type="button" class="depot" id="depot">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 32V10"/><path d="M15 18l9-9 9 9"/><path d="M8 30v8h32v-8"/></svg>
-            <b>Dépose ta vidéo ici</b><span>ou clique pour choisir un fichier</span>
+            <b><span class="ord">Dépose ta vidéo ici</span><span class="tel">Choisis ta vidéo</span></b><span class="ord">ou clique pour choisir un fichier</span><span class="tel">dans ta galerie ou tes fichiers</span>
           </button>
           <input type="file" id="fichier" accept="video/*" hidden>
           <p class="regles"><span>3 minutes au plus</span><span>300 Mo au plus</span><span>les deux danseurs en entier</span></p>
@@ -67,10 +70,10 @@
       <div class="etat deux" data-e="attente" hidden>
         <div class="pile">
           <p class="s-sur" id="att-sur">Aperçu en préparation</p>
-          <h2 class="s-t moyen">Je découpe <span id="att-qui">ta danse</span> <em>en temps.</em></h2>
+          <h2 class="s-t moyen" tabindex="-1">Je découpe <span id="att-qui">ta danse</span> en temps.</h2>
           <ol class="gestes" id="gestes"><li>Je lis la vidéo</li><li>Je cherche les temps de la musique</li><li>Je garde trois moments à te montrer</li></ol>
           <p class="franc">Cet aperçu est gratuit et ne juge pas encore la danse. Le jugement complet démarre après ton inscription.</p>
-          <div class="rang"><button type="button" class="s-btn creux" id="passer">Voir l'aperçu</button></div>
+          <div class="rang"><button type="button" class="s-lien" id="passer">Passer</button></div>
         </div>
         <div class="pile">
           <div class="cadre" id="cadre-attente"><span class="vide">La vidéo s'affiche ici</span><span class="balai" aria-hidden="true"></span></div>
@@ -81,7 +84,7 @@
       <div class="etat deux" data-e="apercu" hidden>
         <div class="pile">
           <p class="s-sur">L'aperçu</p>
-          <h2 class="s-t moyen">Trois moments <em>de la danse.</em></h2>
+          <h2 class="s-t moyen" tabindex="-1">Trois moments <em>de la danse.</em></h2>
           <div class="vignettes" id="vignettes">
             <div class="cadre"><span class="vide">image 1</span><span class="et">0:08</span></div>
             <div class="cadre"><span class="vide">image 2</span><span class="et">0:31</span></div>
@@ -93,20 +96,19 @@
           <div class="flou" aria-hidden="true">
             <p class="noteg">6,4 <small>sur 10</small></p>
             <div class="barres">
-              <div>Timing<i class="n68"></i></div><div>Technique<i class="n52"></i></div><div>Teamwork<i class="n74"></i></div>
-              <div>Musicality<i class="n55"></i></div><div>Variety<i class="n70"></i></div><div>Contrast<i class="n48"></i></div>
+              <div>Rythme<i class="n68"></i></div><div>Technique<i class="n52"></i></div><div>Travail à deux<i class="n74"></i></div>
+              <div>Musicalité<i class="n55"></i></div><div>Variété<i class="n70"></i></div><div>Contraste<i class="n48"></i></div>
             </div>
             <div class="vcartes">
               <div class="vcarte juste"><i></i><span>Bras souple, connexion vivante<small>Temps 4 · Très juste</small></span></div>
               <div class="vcarte flot"><i></i><span>Bras un peu trop tendu<small>Temps 2 · Flottement</small></span></div>
-              <div class="vcarte accroc"><i></i><span>Buste qui part en arrière<small>Temps 6 · Accroc</small></span></div>
+              <div class="vcarte accroc"><i></i><span>Buste penché sur sa partenaire<small>Temps 6 · Accroc</small></span></div>
             </div>
           </div>
           <div class="voile">
             <p class="s-sur">Exemple de rapport</p>
             <p>Voici ce que tu vas recevoir. Le tien se fabrique dès que ton compte est créé.</p>
-            <button type="button" class="s-btn" data-etat="compte">Découvrir l'analyse</button>
-            <p class="s-sur">Un passage et ton bilan offerts</p>
+            <button type="button" class="s-btn" data-etat="compte">Créer mon compte gratuit</button>
           </div>
         </div>
       </div>
@@ -114,24 +116,29 @@
       <div class="etat deux" data-e="compte" hidden>
         <div class="pile">
           <p class="s-sur">Dernière étape</p>
-          <h2 class="s-t moyen">Crée ton compte <em>pour lancer l'analyse.</em></h2>
+          <h2 class="s-t moyen" tabindex="-1">Crée ton compte <em>pour lancer l'analyse.</em></h2>
           <div class="cadeau"><b>Un passage de 8 temps et ton bilan, offerts.</b><span>Tes six notes et tes trois priorités, sans carte bancaire.</span></div>
         </div>
         <div class="fiche">
-          <a class="s-btn" href="connexion">Créer mon compte</a>
-          <p class="ou">ou</p>
-          <a class="s-btn creux" href="connexion">J'ai déjà un compte</a>
-          <p class="petit">Connexion par un code envoyé par mail, ou avec Google. Aucun mot de passe.</p>
+          <p class="ferme" id="ferme" hidden>Les inscriptions ouvrent bientôt. Cette version du site sert à montrer le design.</p>
+          <a class="s-btn" href="connexion#creer">Continuer avec mon mail</a>
+          <p class="petit">Pas de mot de passe : tu reçois un code par mail. Si tu as déjà un compte, tu entres avec le même mail.</p>
         </div>
       </div>
 
     </section>
   </main>
 
-  <footer class="s-pied bande"><span>Huit temps · West Coast Swing</span><span>Analyse faite par une IA, pas par un professeur.</span></footer>
+  <!--pied-->
+  <footer class="s-pied bande">
+    <span>Huit temps · West Coast Swing · Analyse faite par une IA, pas par un professeur.</span>
+    <nav aria-label="Pied de page"><a href="comment">Comment ça marche</a><a href="prix">Les prix</a><a href="questions">Questions</a><a href="connexion">Se connecter</a></nav>
+  </footer>
+  <!--/pied-->
   <p class="annonce" id="annonce" role="status" hidden></p>
 </div>
 <noscript><p class="sans-js">Huit temps a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="menu.js" defer></script>
 <script src="accueil.js" defer></script>
 </body>
 </html>

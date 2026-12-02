@@ -6,21 +6,22 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Les prix · Huit temps</title>
-<meta name="description" content="Les formules de Huit temps : un passage et ton bilan offerts à l'inscription, puis des danses entières chaque mois.">
+<meta name="description" content="Les formules de Huit temps : 1 000 crédits offerts à l’inscription, puis 12, 24 ou 49 € par mois, sans engagement.">
 <meta name="theme-color" content="#0E0814">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
-<div class="site">
+<div class="site" id="site">
 
+  <!--tete-->
   <header class="s-tete bande">
     <a class="marque" href="./">Huit temps</a>
     <nav class="s-nav" aria-label="Menu">
-      <a class="s-lien long" href="comment">Comment ça marche</a>
-      <a class="s-lien long" href="prix" aria-current="page">Les prix</a>
-      <a class="s-lien long" href="questions">Questions</a>
-      <a class="s-lien" href="connexion">Se connecter</a>
+      <a class="long" href="comment">Comment ça marche</a>
+      <a class="long" href="prix" aria-current="page">Les prix</a>
+      <a class="long" href="questions">Questions</a>
+      <a class="co" href="connexion">Se connecter</a>
       <details class="menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
         <div class="menu-p">
@@ -31,34 +32,87 @@
       </details>
     </nav>
   </header>
+  <!--/tete-->
 
-  <main class="page bande">
-    <div class="page-t">
-      <p class="s-sur">Les prix</p>
-      <h1 class="s-t">Commence sans payer. <em>Paie pour aller plus loin.</em></h1>
-      <p class="s-p">À l'inscription, un passage de 8 temps et ton bilan sont offerts, sans carte bancaire.</p>
+    <main class="px bande">
+    <header class="px-t">
+      <h1>Un retour de coach sur chaque temps. <span class="des">Dès 12&nbsp;€</span> par mois.</h1>
+      <p>À l'inscription, 1&#8239;000 crédits offerts, sans carte bancaire : de quoi faire juger un passage de 8 temps et recevoir ton bilan.</p>
+    </header>
+
+    <div class="cartes">
+      <article class="carte">
+        <div class="h"><h2>Petit pas</h2></div>
+        <div class="tarif"><b>12</b><i>€</i><span>/ mois</span></div>
+        <p class="desc">Pour faire lire une danse par mois et savoir où tu en es.</p>
+        <div class="choix"><button type="button" class="pill" data-o="petit">Choisir Petit pas<span class="fl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="mini">Sans engagement · 1&#8239;000 crédits offerts</p></div>
+        <div class="cbloc"><p class="et">Ce que tes crédits permettent</p><p class="cr">10&#8239;000 crédits par mois</p><p>Environ 1,2 danse de 2 minutes, ou 10 questions au coach.</p>
+          <ul class="liste"><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Une danse lue en entier chaque mois</li><li class="non"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Deux danses dans le mois</li><li class="non"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Cinq danses dans le mois</li></ul></div>
+        <div class="cbloc"><p class="et">Dans chaque offre</p><ul class="liste dans"></ul></div>
+      </article>
+      <article class="carte vedette">
+        <div class="h"><h2>Grand pas</h2><span class="badge">La plus choisie</span></div>
+        <div class="tarif"><b>24</b><i>€</i><span>/ mois</span></div>
+        <p class="desc">Pour travailler deux danses par mois et voir tes progrès d'une fois sur l'autre.</p>
+        <div class="choix"><button type="button" class="pill fort" data-o="grand">Choisir Grand pas<span class="fl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="mini">Sans engagement · 1&#8239;000 crédits offerts</p></div>
+        <div class="cbloc"><p class="et">Ce que tes crédits permettent</p><p class="cr">22&#8239;000 crédits par mois</p><p>Environ 2,6 danses de 2 minutes, ou 22 questions au coach.</p>
+          <ul class="liste"><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Une danse lue en entier chaque mois</li><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Deux danses dans le mois</li><li class="non"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Cinq danses dans le mois</li></ul></div>
+        <div class="cbloc"><p class="et">Dans chaque offre</p><ul class="liste dans"></ul></div>
+      </article>
+      <article class="carte">
+        <div class="h"><h2>Toute la piste</h2></div>
+        <div class="tarif"><b>49</b><i>€</i><span>/ mois</span></div>
+        <p class="desc">Pour faire lire tes soirées, tes cours et tes compétitions, tout le mois.</p>
+        <div class="choix"><button type="button" class="pill" data-o="piste">Choisir Toute la piste<span class="fl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="mini">Sans engagement · 1&#8239;000 crédits offerts</p></div>
+        <div class="cbloc"><p class="et">Ce que tes crédits permettent</p><p class="cr">48&#8239;000 crédits par mois</p><p>Environ 5,6 danses de 2 minutes, ou 48 questions au coach.</p>
+          <ul class="liste"><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Une danse lue en entier chaque mois</li><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Deux danses dans le mois</li><li class="oui"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Cinq danses dans le mois</li></ul></div>
+        <div class="cbloc"><p class="et">Dans chaque offre</p><ul class="liste dans"></ul></div>
+      </article>
     </div>
 
-    <div class="plans">
-      <article class="plan"><h3>Une danse</h3><p class="prix">bientôt <small>une fois</small></p><p class="cr">SANS ABONNEMENT</p><p>Une danse entière, bilan compris. Pour préparer un concours.</p></article>
-      <article class="plan"><h3>Petit pas</h3><p class="prix">12 € <small>par mois</small></p><p class="cr">1 DANSE ENTIÈRE</p><p>Et 1 question au coach.</p></article>
-      <article class="plan vedette"><h3>Grand pas</h3><p class="prix">24 € <small>par mois</small></p><p class="cr">2 DANSES ENTIÈRES</p><p>Et 5 questions au coach.</p></article>
-      <article class="plan"><h3>Toute la piste</h3><p class="prix">49 € <small>par mois</small></p><p class="cr">5 DANSES ENTIÈRES</p><p>Et 5 questions au coach.</p></article>
-    </div>
-
-    <section class="bloc" aria-labelledby="pp-t">
-      <h2 id="pp-t">Bon à savoir</h2>
-      <ul class="puces">
-        <li><b>Une danse entière</b>, c'est toute ta vidéo jugée, passage par passage, avec ton bilan.</li>
-        <li><b>Le coach</b> répond à tes questions sur ton rapport : pourquoi cette note, quel exercice faire.</li>
-        <li>Les danses non utilisées dans le mois ne passent pas au mois suivant.</li>
-      </ul>
-    </section>
-
-    <div class="appel"><a class="s-btn" href="./">Essayer gratuitement</a><a class="s-lien" href="questions">D'autres questions</a></div>
+    <footer class="px-pied">
+      <p>Prix TTC, payés chaque mois. Les crédits non dépensés s'effacent à chaque renouvellement.</p>
+      <p>Une danse de 2 minutes, c'est environ 26 morceaux de 8 temps et un bilan : à peu près 8&#8239;500 crédits.</p>
+      <p class="sur-s"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke="currentColor" stroke-width="1.5"/></svg>Paiement sécurisé par Stripe · ta carte ne passe jamais par notre site</p>
+    </footer>
   </main>
 
-  <footer class="s-pied bande"><span>Huit temps · West Coast Swing</span><span>Analyse faite par une IA, pas par un professeur.</span></footer>
+  <!--pied-->
+  <footer class="s-pied bande">
+    <span>Huit temps · West Coast Swing · Analyse faite par une IA, pas par un professeur.</span>
+    <nav aria-label="Pied de page"><a href="comment">Comment ça marche</a><a href="prix">Les prix</a><a href="questions">Questions</a><a href="connexion">Se connecter</a></nav>
+  </footer>
+  <!--/pied-->
 </div>
+<div class="calque" id="calque" hidden>
+  <section class="volet" role="dialog" aria-modal="true" aria-labelledby="v-titre">
+    <div class="v-haut">
+      <div class="poignee"></div>
+      <div class="v-t"><div><p class="et">Tes options</p><h2 id="v-titre">Ton offre</h2></div>
+        <button type="button" class="fermer" id="fermer" aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+    </div>
+    <div class="v-corps">
+      <div class="v-g">
+        <button type="button" class="opt" id="o-base" aria-pressed="true"><span class="rond"></span><span class="l"><b><span id="b-nom"></span><em id="b-prix"></em></b><span id="b-ligne"></span></span></button>
+        <button type="button" class="opt" id="o-haut" aria-pressed="false"><span class="rond"></span><span class="l"><span class="et">Ou l'offre au-dessus, si tu veux</span><b><span id="h-nom"></span><em id="h-prix"></em></b><span id="h-ligne"></span></span></button>
+        <p id="rien" class="mini" hidden>Toute la piste est l'offre la plus large : il n'y a rien au-dessus.</p>
+        <div class="cbloc"><p class="et">Le barème en crédits</p>
+          <div class="bareme"><div><span>Un morceau de 8 temps</span><span>300</span></div><div><span>Le bilan de ta danse</span><span>700</span></div><div><span>La même danse à un autre niveau</span><span>800</span></div><div><span>Une question au coach</span><span>1&#8239;000</span></div></div>
+          <p class="mini">Le coach te rend tes crédits s'il ne sait pas répondre.</p></div>
+      </div>
+      <aside class="recap">
+        <h3>Récapitulatif</h3>
+        <div class="r"><span>Offre</span><span id="r-nom"></span></div>
+        <div class="r"><span>Crédits par mois</span><span id="r-cr"></span></div>
+        <div class="r"><span>Offerts à l'inscription</span><span>1&#8239;000 crédits</span></div>
+        <div class="total"><span>À payer aujourd'hui</span><b id="r-prix"></b></div>
+        <a class="pill fort" href="connexion#creer">Créer mon compte<span class="fl"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <p class="mini">Paiement sécurisé par Stripe. Sans engagement : tu arrêtes quand tu veux.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+<script src="menu.js" defer></script>
+<script src="prix.js" defer></script>
 </body>
 </html>

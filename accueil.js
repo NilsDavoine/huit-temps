@@ -1,27 +1,26 @@
-/* Huit temps, page d'accueil.
-   La vidéo d'ouverture tourne en boucle (14 s). Les mentions, le pointillé et la partition sont des éléments de la page,
+/* Huit temps, page d'accueil (version 6, 2026-12-02).
+   La vidéo d'ouverture tourne en boucle (14 s). Les mentions, le pointillé et la portée des 8 temps sont des éléments de la page,
    calés sur la vidéo par le même rythme que le film : 1,7 s posé sur les temps à mention, 0,32 s sur les autres, 0,74 s de trajet.
+   Un clic sur un temps de la portée ramène la vidéo au début de ce temps.
    Après un dépôt, rien ne part vers le serveur : la vidéo reste dans le navigateur et l'aperçu ne juge pas la danse.
    Tous les chemins sont relatifs : la même page marche sur le site privé (/) et sur GitHub Pages (/huit-temps/). */
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vitrine = !!document.querySelector('meta[name="huit-temps-mode"][content="vitrine"]');
 
   // -- les six mentions
   var VER = {
-    eclat: { nom: 'Éclat', c: '#FFD9A8', h: 1, haut: true, dit: 'La plus belle récompense : un moment rare.' },
-    juste: { nom: 'Très juste', c: '#B9F56A', h: .8, haut: true, dit: 'Une récompense : exactement ce qu’il fallait.' },
-    bien: { nom: 'Bien', c: '#7FE0C4', h: .62, haut: true, dit: 'Propre, sans plus.' },
-    flot: { nom: 'Flottement', c: '#FFC857', h: .36, dit: 'Une petite imprécision.' },
-    accroc: { nom: 'Accroc', c: '#FF9A5C', h: .18, dit: 'Une erreur qui se voit.' },
-    faux: { nom: 'Faux pas', c: '#FF5C8A', h: 0, dit: 'La gaffe : le moment qui coûte cher.' }
+    eclat: { nom: 'Éclat', h: 1 }, juste: { nom: 'Très juste', h: .8 }, bien: { nom: 'Bien', h: .62 },
+    flot: { nom: 'Flottement', h: .36 }, accroc: { nom: 'Accroc', h: .18 }, faux: { nom: 'Faux pas', h: 0 }
   };
   // les quatre remarques de la vidéo d'ouverture (textes d'essai, le mouvement est réel)
+  // temps 2 : le bras de devant (gauche) du leader ; temps 6 : buste du leader penché de 20 à 24° vers sa partenaire (mesuré le 2026-12-02)
   var COUPS = {
-    2: { v: 'flot', qui: 'L', zone: [5, 7, 9], txt: 'Bras un peu trop tendu' },   // le bras de devant (gauche), corrigé le 2026-12-02
+    2: { v: 'flot', qui: 'L', zone: [5, 7, 9], txt: 'Bras un peu trop tendu' },
     4: { v: 'juste', qui: 'F', zone: [6, 8, 10], txt: 'Bras souple, connexion vivante' },
-    6: { v: 'accroc', qui: 'L', zone: [18, 19], txt: 'Buste qui part en arrière' },
+    6: { v: 'accroc', qui: 'L', zone: [18, 19], txt: 'Buste penché sur sa partenaire' },
     8: { v: 'eclat', qui: 'F', zone: [12, 14, 16], txt: 'Ancrage posé, pile sur le temps' }
   };
 
@@ -63,7 +62,7 @@
     }
   }
 
-  // -- le rythme du film
+  // -- le rythme du film (identique au film lemo)
   var HV = 1.7, HN = .32, TT = .74, VS = .035;
   function table(hd) {
     var n = 280, cum = [0], s = 0;
@@ -81,43 +80,39 @@
     var cy = CY[0];
     for (var i = 7; i >= 0; i--) if (t >= CY[i].t0) { cy = CY[i]; break; }
     var tau = t - cy.t0, x = tau / cy.tb.dur * cy.tb.n, i0 = Math.min(cy.tb.n - 1, Math.floor(x));
-    return { k: cy.k, tau: tau, hd: cy.tb.hd, p: cy.k + cy.tb.cum[i0] + (cy.tb.cum[i0 + 1] - cy.tb.cum[i0]) * (x - i0) };
+    return { k: cy.k, tau: tau, hd: cy.tb.hd, dur: cy.tb.dur, p: cy.k + cy.tb.cum[i0] + (cy.tb.cum[i0 + 1] - cy.tb.cum[i0]) * (x - i0) };
   }
 
-  // -- la vidéo d'ouverture et ce qui se pose dessus
-  var anim = $('anim'), film = $('film'), mention = $('mention'), repere = $('repere'), part = $('part'), pOl = $('p-ol'), pSvg = $('p-svg'), pTete = $('p-tete');
-  var etats = [].slice.call(document.querySelectorAll('.etat')), notes = [], REP = null, dernierK = null, montre = 0, ancre = null, pw = 0, ph = 0, AW = 0, AH = 0;
-  var SVGNS = 'http://www.w3.org/2000/svg';
+  // -- la scène et la portée
+  var anim = $('anim'), film = $('film'), mention = $('mention'), repere = $('repere'), barre = $('temps'), pause = $('pause');
+  var etats = [].slice.call(document.querySelectorAll('.etat')), REP = null, AW = 0, AH = 0, montre = 0, ancre = null, dernierK = null, btns = [];
 
-  function hauteur(h) { return ph - 20 - (ph - 20 - 14) * h; }
-  function partition() {
-    AW = anim.clientWidth; AH = anim.clientHeight; pw = part.clientWidth; ph = part.clientHeight;
-    if (!notes.length) for (var i = 1; i <= 8; i++) {
-      var li = document.createElement('li'), cp = COUPS[i], n = document.createElement('span'), b = document.createElement('b');
-      if (cp) { n.className = 'p-note fixe'; n.setAttribute('data-v', cp.v); n.innerHTML = icone(cp.v); } else n.className = 'p-note pt0';
-      b.textContent = i; li.appendChild(n); li.appendChild(b); pOl.appendChild(li); notes.push(li);
-    }
-    if (!pw) return;
-    while (pSvg.firstChild) pSvg.removeChild(pSvg.firstChild);
-    [0, .5, 1].forEach(function (h) {
-      var l = document.createElementNS(SVGNS, 'line');
-      l.setAttribute('x1', 0); l.setAttribute('x2', pw); l.setAttribute('y1', hauteur(h)); l.setAttribute('y2', hauteur(h));
-      l.setAttribute('stroke', 'rgba(255,220,200,.10)'); l.setAttribute('stroke-width', 1); pSvg.appendChild(l);
-    });
-    var pts = [];
-    notes.forEach(function (li, i) {
-      var cp = COUPS[i + 1], y = hauteur(cp ? VER[cp.v].h : .5);
-      li.firstChild.style.top = (y - (cp ? 9 : 3)) + 'px';
-      pts.push(((i + .5) * pw / 8).toFixed(1) + ',' + y.toFixed(1));
-    });
-    var pl = document.createElementNS(SVGNS, 'polyline');
-    pl.setAttribute('points', pts.join(' ')); pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', 'rgba(255,217,168,.34)');
-    pl.setAttribute('stroke-width', 1.3); pl.setAttribute('stroke-linejoin', 'round'); pSvg.appendChild(pl);
-    pSvg.setAttribute('viewBox', '0 0 ' + pw + ' ' + ph);
-    repere.setAttribute('viewBox', '0 0 ' + AW + ' ' + AH);
-    dernierK = null; montre = 0; mention.classList.remove('vu');
+  for (var b = 1; b <= 8; b++) (function (k) {
+    var cp = COUPS[k], el = document.createElement('button');
+    el.type = 'button'; el.className = 'b' + (cp ? ' coup' : '');
+    if (cp) el.setAttribute('data-v', cp.v);
+    el.style.setProperty('--h', cp ? VER[cp.v].h : .5);
+    el.setAttribute('aria-label', 'Revoir le temps ' + k + (cp ? ' : ' + VER[cp.v].nom : ''));
+    el.innerHTML = '<span class="sig">' + (cp ? icone(cp.v) : '') + '</span><span class="num">' + k + '</span>';
+    el.addEventListener('click', function () { allerTemps(k); });
+    barre.appendChild(el); btns.push(el);
+  })(b);
+
+  function allerTemps(k) {
+    montre = 0; mention.classList.remove('vu'); repere.classList.remove('vu');
+    try { film.currentTime = CY[k - 1].t0 + .02; } catch (e) { /* rien */ }
+    if (!calme) jouer(true);
   }
-  // un point de la vidéo (1920 x 1080) vers sa place dans le cadre, qui recadre la vidéo
+  function jouer(oui) {
+    if (oui) film.play().catch(function () {}); else film.pause();
+    pause.setAttribute('aria-label', oui ? 'Mettre l’animation en pause' : 'Relancer l’animation');
+    pause.innerHTML = oui ? '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3.4" height="11" rx="1"/><rect x="8.6" y="1.5" width="3.4" height="11" rx="1"/></svg>'
+      : '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.8v10.4a.8.8 0 001.2.7l8.4-5.2a.8.8 0 000-1.4L4.2 1.1A.8.8 0 003 1.8z"/></svg>';
+  }
+  pause.addEventListener('click', function () { jouer(film.paused); });
+
+  function taille() { AW = anim.clientWidth; AH = anim.clientHeight; repere.setAttribute('viewBox', '0 0 ' + AW + ' ' + AH); montre = 0; mention.classList.remove('vu'); }
+  // un point de la vidéo (1920 x 1080) vers sa place dans la scène, qui recadre la vidéo
   function place(x, y) { var s = Math.max(AW / 1920, AH / 1080); return { x: (AW - 1920 * s) / 2 + x * s, y: (AH - 1080 * s) / 2 + y * s }; }
   function ligneDe(cp, t) { return REP && REP[cp.qui][Math.min(REP.n - 1, Math.max(0, Math.round(t * REP.fps)))]; }
   function centre(cp, ligne) {
@@ -125,7 +120,7 @@
     cp.zone.forEach(function (i) { var q = place(ligne[2 * i], ligne[2 * i + 1]); o.x += q.x / cp.zone.length; o.y += q.y / cp.zone.length; });
     return o;
   }
-  // pose la mention une fois, à côté du danseur concerné ; elle ne bouge plus ensuite
+  // pose la mention une fois, à côté du danseur concerné, sans sortir de la scène
   function poser(k, t) {
     var cp = COUPS[k], ligne = ligneDe(cp, t), etroit = AW < 430, x, y;
     mention.classList.remove('vu'); remplir(mention, cp.v, cp.txt);
@@ -134,26 +129,25 @@
     else if (ligne) {
       var mn = 1e9, mx = -1e9, c0 = centre(cp, ligne);
       for (var i = 0; i < 26; i++) { var px = place(ligne[2 * i], 0).x; if (px < mn) mn = px; if (px > mx) mx = px; }
-      y = Math.max(16, Math.min(AH * .72 - ch, c0.y - ch / 2));
-      if (cp.qui === 'L') { x = Math.min(AW - cw - 12, mx + 22); ancre = { x: x - 8, y: y + 13 }; }
+      y = Math.max(90, Math.min(AH * .7 - ch, c0.y - ch / 2));
+      if (cp.qui === 'L') { x = Math.min(AW - cw - 24, mx + 22); ancre = { x: x - 8, y: y + 13 }; }
       else { x = Math.max(14, mn - 22 - cw); ancre = { x: x + cw + 8, y: y + 13 }; }
-    } else { x = cp.qui === 'L' ? AW - cw - 16 : 18; y = AH * .16; ancre = null; }
+    } else { x = cp.qui === 'L' ? AW - cw - 24 : 18; y = AH * .2; ancre = null; }
     mention.style.left = x + 'px'; mention.style.top = y + 'px';
     void mention.offsetWidth; mention.classList.add('vu');
   }
   function suivre() {
     if (!AW || etats[0].hidden) return;
     var t = film.currentTime || 0, e = etat(t), cp = COUPS[e.k], kAvant = e.k === 1 ? 8 : e.k - 1;
-    if (e.k !== dernierK) { dernierK = e.k; notes.forEach(function (li, i) { li.className = i + 1 === e.k ? 'ici' : (i + 1 < e.k ? 'passe' : ''); }); }
+    if (e.k !== dernierK) { dernierK = e.k; btns.forEach(function (el, i) { el.classList.toggle('ici', i + 1 === e.k); }); }
     var q = e.p <= 8.5 ? e.p : e.p - 8;
-    pTete.style.transform = 'translateX(' + ((q - .5) / 8 * pw).toFixed(1) + 'px)';
-    // la mention arrive sur le temps et reste pendant le trajet suivant
+    barre.style.setProperty('--p', ((q - .5) / 8).toFixed(4));
     var veut = cp ? (e.tau > .1 ? e.k : 0) : (COUPS[kAvant] && e.tau < .2 ? kAvant : 0);
     if (veut !== montre) { montre = veut; if (veut) poser(veut, t); else mention.classList.remove('vu'); }
     var tenu = !!cp && !!ancre && montre === e.k && e.tau > .25 && e.tau < e.hd - .25, ligne = tenu && ligneDe(cp, t);
     repere.classList.toggle('vu', !!ligne);
     if (ligne) {
-      var c0 = centre(cp, ligne), dx = ancre.x - c0.x, dy = ancre.y - c0.y, l = Math.hypot(dx, dy) || 1, rc = $('r-c'), ln = $('r-l'), col = VER[cp.v].c;
+      var c0 = centre(cp, ligne), dx = ancre.x - c0.x, dy = ancre.y - c0.y, l = Math.hypot(dx, dy) || 1, rc = $('r-c'), ln = $('r-l'), col = getComputedStyle(mention).color;
       rc.setAttribute('cx', c0.x); rc.setAttribute('cy', c0.y); rc.setAttribute('stroke', col);
       ln.setAttribute('x1', c0.x + dx / l * 18); ln.setAttribute('y1', c0.y + dy / l * 18); ln.setAttribute('x2', ancre.x); ln.setAttribute('y2', ancre.y); ln.setAttribute('stroke', col);
     }
@@ -161,9 +155,9 @@
   function boucle() { suivre(); requestAnimationFrame(boucle); }
 
   // -- le parcours après le dépôt
-  var cases = [].slice.call(document.querySelectorAll('#cases li')), gestes = [].slice.call(document.querySelectorAll('#gestes li'));
+  var site = $('site'), fil = $('fil'), cases = [].slice.call(document.querySelectorAll('#cases li')), gestes = [].slice.call(document.querySelectorAll('#gestes li'));
   var vignettes = [].slice.call(document.querySelectorAll('#vignettes .cadre')), cadreAtt = $('cadre-attente'), fichier = $('fichier'), depot = $('depot');
-  var video = null, minuteries = [], annonce = $('annonce'), finAnnonce = 0, fil = $('fil');
+  var video = null, minuteries = [], annonce = $('annonce'), finAnnonce = 0, ORDRE = ['attente', 'apercu', 'compte'];
   // la danse d'exemple : pour l'instant le film d'ouverture ; à remplacer par la vraie vidéo d'exemple quand elle aura les accords écrits
   var EXEMPLE = 'accueil/nuage-1280.mp4';
 
@@ -172,19 +166,24 @@
     clearTimeout(finAnnonce); finAnnonce = setTimeout(function () { annonce.hidden = true; }, 4200);
   }
   function plus(f, ms) { minuteries.push(setTimeout(f, ms)); }
-  function aller(n) {
+  // change d'étape ; garde une trace dans l'historique pour que le bouton Retour du navigateur reste dans le parcours
+  function aller(n, sansHistoire) {
     minuteries.forEach(clearTimeout); minuteries = [];
+    if (!sansHistoire) { if (n === 'accueil') history.replaceState(null, ''); else history.pushState({ etape: n }, ''); }
     etats.forEach(function (e) {
       var la = e.getAttribute('data-e') === n; e.hidden = !la; e.classList.remove('arrive');
       if (la) { void e.offsetWidth; e.classList.add('arrive'); }
     });
+    site.classList.toggle('parcours', n !== 'accueil');
     fil.hidden = n === 'accueil';
-    [].forEach.call(fil.children, function (li) { var p = li.getAttribute('data-pas'); li.className = p === n ? 'ici' : (['attente', 'apercu', 'compte'].indexOf(p) < ['attente', 'apercu', 'compte'].indexOf(n) ? 'fait' : ''); });
-    if (n === 'accueil') { partition(); film.play().catch(function () {}); } else film.pause();
+    [].forEach.call(fil.children, function (li) { var p = li.getAttribute('data-pas'); li.className = p === n ? 'ici' : (ORDRE.indexOf(p) < ORDRE.indexOf(n) ? 'fait' : ''); });
+    if (n === 'accueil') { taille(); if (!calme) jouer(true); } else film.pause();
     if (n === 'attente') attente();
-    var h = document.querySelector('.hero');
-    if (n !== 'accueil' && h.getBoundingClientRect().top < 0) h.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+    var h = document.querySelector('[data-e="' + n + '"] h2');
+    if (h) h.focus({ preventScroll: true });
+    if (n !== 'accueil') window.scrollTo({ top: 0, behavior: calme ? 'auto' : 'smooth' });
   }
+  window.addEventListener('popstate', function (e) { aller(e.state && e.state.etape ? e.state.etape : 'accueil', true); });
   function attente() {
     cases.forEach(function (c) { c.className = ''; }); gestes.forEach(function (g) { g.className = ''; });
     if (video) { try { video.currentTime = 0; video.play().catch(function () {}); } catch (e) { /* rien */ } }
@@ -195,7 +194,7 @@
     plus(function () { gestes[2].className = 'fait'; saisir(); }, 6000);
     plus(function () { aller('apercu'); }, 7000);
   }
-  // trois vraies images de la vidéo du visiteur, prises dans son navigateur
+  // trois vraies images de la vidéo, prises dans le navigateur
   function saisir() {
     if (!video || !video.videoWidth || !isFinite(video.duration)) return;
     var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = video.src;
@@ -243,13 +242,13 @@
   $('exemple').addEventListener('click', function () { charger(EXEMPLE, true); });
   $('passer').addEventListener('click', function () { saisir(); aller('apercu'); });
   [].forEach.call(document.querySelectorAll('[data-etat]'), function (b) { b.addEventListener('click', function () { aller(b.getAttribute('data-etat')); }); });
-  [].forEach.call(document.querySelectorAll('[data-dit]'), function (b) { b.addEventListener('click', function () { dire(b.getAttribute('data-dit')); }); });
   document.querySelector('.marque').addEventListener('click', function (e) { if (etats[0].hidden) { e.preventDefault(); aller('accueil'); } });
+  $('ferme').hidden = !vitrine;
 
   fetch('accueil/reperes.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.L && j.F && j.n) REP = j; }).catch(function () { /* sans repères : la mention se pose sur le côté */ });
-  partition();
-  if (window.ResizeObserver) new ResizeObserver(partition).observe(anim); else window.addEventListener('resize', partition);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(partition);
-  if (calme) { film.removeAttribute('autoplay'); film.pause(); }
+  taille();
+  if (window.ResizeObserver) new ResizeObserver(taille).observe(anim); else window.addEventListener('resize', taille);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(taille);
+  if (calme) { film.removeAttribute('autoplay'); jouer(false); }
   requestAnimationFrame(boucle);
 })();

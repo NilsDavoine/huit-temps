@@ -12,15 +12,16 @@
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
-<div class="site">
+<div class="site" id="site">
 
+  <!--tete-->
   <header class="s-tete bande">
     <a class="marque" href="./">Huit temps</a>
     <nav class="s-nav" aria-label="Menu">
-      <a class="s-lien long" href="comment">Comment ça marche</a>
-      <a class="s-lien long" href="prix">Les prix</a>
-      <a class="s-lien long" href="questions" aria-current="page">Questions</a>
-      <a class="s-lien" href="connexion">Se connecter</a>
+      <a class="long" href="comment">Comment ça marche</a>
+      <a class="long" href="prix">Les prix</a>
+      <a class="long" href="questions" aria-current="page">Questions</a>
+      <a class="co" href="connexion">Se connecter</a>
       <details class="menu">
         <summary aria-label="Ouvrir le menu"><span></span><span></span></summary>
         <div class="menu-p">
@@ -31,6 +32,7 @@
       </details>
     </nav>
   </header>
+  <!--/tete-->
 
   <main class="page bande">
     <div class="page-t">
@@ -58,7 +60,13 @@
     <div class="appel"><a class="s-btn" href="./">Analyser ma danse</a><a class="s-lien" href="comment">Comment ça marche</a></div>
   </main>
 
-  <footer class="s-pied bande"><span>Huit temps · West Coast Swing</span><span>Analyse faite par une IA, pas par un professeur.</span></footer>
+  <!--pied-->
+  <footer class="s-pied bande">
+    <span>Huit temps · West Coast Swing · Analyse faite par une IA, pas par un professeur.</span>
+    <nav aria-label="Pied de page"><a href="comment">Comment ça marche</a><a href="prix">Les prix</a><a href="questions">Questions</a><a href="connexion">Se connecter</a></nav>
+  </footer>
+  <!--/pied-->
 </div>
+<script src="menu.js" defer></script>
 </body>
 </html>

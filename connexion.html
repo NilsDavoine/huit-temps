@@ -5,40 +5,78 @@
 <meta name="huit-temps-mode" content="vitrine">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Huit temps, connexion</title>
+<title>Se connecter · Huit temps</title>
 <meta name="theme-color" content="#0E0814">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="accueil.css">
 <link rel="stylesheet" href="connexion.css">
 </head>
 <body>
-<main>
-  <p class="marque">Huit temps</p>
-  <h1>Entre sur <em>la piste.</em></h1>
+<div class="cx">
+  <section class="cx-g">
+    <div class="cx-haut">
+      <a class="marque" href="./">Huit temps</a>
+      <a class="retour" href="./"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Retour à l'accueil</a>
+    </div>
 
-  <form id="f-invite" novalidate hidden>
-    <p>Nils t'invite à découvrir le premier essai de Huit temps. Ton lien marche une seule fois : ouvre-le sur l'appareil que tu vas utiliser.</p>
-    <label class="coche" for="majeur"><input id="majeur" type="checkbox"> J'ai 18 ans ou plus.</label>
-    <button class="plein" type="submit">Entrer dans l'essai</button>
-  </form>
+    <main class="cx-f">
+      <div class="boite">
+        <p class="ferme" id="ferme" hidden>Les inscriptions ouvrent bientôt. Cette version du site sert à montrer le design : la connexion n'est pas branchée.</p>
 
-  <form id="f-mail" novalidate>
-    <label for="mail">Ton mail</label>
-    <input id="mail" type="email" inputmode="email" autocomplete="email" maxlength="200" required autofocus>
-    <button class="plein" type="submit">Recevoir mon code</button>
-  </form>
+        <div class="onglets" id="onglets" role="tablist" aria-label="Se connecter ou créer un compte">
+          <button type="button" role="tab" id="t-entrer" aria-selected="true">Se connecter</button>
+          <button type="button" role="tab" id="t-creer" aria-selected="false">Créer un compte</button>
+        </div>
 
-  <form id="f-code" novalidate hidden>
-    <label for="code">Le code à 8 chiffres</label>
-    <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required>
-    <button class="plein" type="submit">Entrer</button>
-    <button class="lien" type="button" id="retour">Changer de mail ou redemander un code</button>
-  </form>
+        <div class="tt">
+          <h1 id="titre">Bon retour sur la piste</h1>
+          <p class="sous" id="sous">Connecte-toi pour retrouver tes analyses.</p>
+        </div>
 
-  <a class="creux" id="google" href="/api/compte/google" hidden>Continuer avec Google</a>
-  <p id="message" role="status"></p>
-  <p class="note">Essai privé, sur invitation, pour les personnes de 18 ans et plus. Des cookies seulement pour te connecter et te garder connecté 30 jours. Aucun suivi, aucune publicité.</p>
-</main>
-<noscript><p class="note">La connexion a besoin de JavaScript.</p></noscript>
+        <form id="f-invite" class="etape" novalidate hidden>
+          <p class="sous">Nils t'invite à découvrir le premier essai de Huit temps. Ton lien marche une seule fois : ouvre-le sur l'appareil que tu vas utiliser.</p>
+          <label class="coche" for="majeur-i"><input id="majeur-i" type="checkbox"> <span>J'ai 18 ans ou plus.</span></label>
+          <button class="btn accent" type="submit">Entrer dans l'essai</button>
+        </form>
+
+        <div class="etape" id="etape-mail">
+          <a class="btn google" href="/api/compte/google" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continuer avec Google</a>
+          <p class="ou" id="ou">ou avec ton mail</p>
+          <form id="f-mail" novalidate>
+            <div class="champ">
+              <label for="mail">Adresse mail</label>
+              <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="prenom@exemple.fr" maxlength="200" required aria-describedby="err-mail">
+              <p class="err" id="err-mail" hidden></p>
+            </div>
+            <label class="coche" id="c-age" for="majeur" hidden><input type="checkbox" id="majeur"> <span>J'ai 18 ans ou plus et j'accepte les conditions d'utilisation.</span></label>
+            <button class="btn accent" type="submit" id="b-mail">Recevoir mon code</button>
+            <p class="aide">Pas de mot de passe : on t'envoie un code à 8 chiffres.</p>
+          </form>
+        </div>
+
+        <form class="etape" id="f-code" novalidate hidden>
+          <div class="envoye"><span>Code envoyé à <b id="a-mail"></b>.</span><span id="info-code">Regarde aussi dans les indésirables.</span></div>
+          <div class="champ">
+            <label for="code">Code à 8 chiffres</label>
+            <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="••••••••" required aria-describedby="err-code">
+            <p class="err" id="err-code" hidden></p>
+          </div>
+          <button class="btn accent" type="submit">Entrer</button>
+          <div class="liens"><button type="button" id="retour">Changer d'adresse</button><button type="button" id="renvoi" disabled>Renvoyer le code (30 s)</button></div>
+        </form>
+
+        <p id="message" class="err" role="status" hidden></p>
+        <p class="bas-f">Réservé aux personnes de 18 ans et plus. Des cookies servent seulement à te connecter et à te garder connecté 30 jours. Aucun suivi, aucune publicité.</p>
+      </div>
+    </main>
+  </section>
+
+  <aside class="cx-d" aria-hidden="true">
+    <video src="accueil/nuage-1280.mp4" poster="accueil/affiche.jpg" muted loop playsinline autoplay></video>
+    <div class="cit"><b>Un passage de 8 temps et ton bilan, offerts.</b><span>Tes six notes et tes trois priorités, sans carte bancaire.</span></div>
+  </aside>
+</div>
+<noscript><p class="sans-js">La connexion a besoin de JavaScript.</p></noscript>
 <script src="connexion.js" defer></script>
 </body>
 </html>
